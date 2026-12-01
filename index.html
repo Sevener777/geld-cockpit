@@ -210,9 +210,26 @@ details p+p{margin-top:8px}
 button.status{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .stack2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.stack2{grid-template-columns:1fr}}
+.ar{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:start;padding:8px 12px 8px 6px;border-bottom:1px solid var(--line)}
+.ar:last-child{border-bottom:0}
+.ck{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.ck i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);font-style:normal;font-size:15px;font-weight:800;color:transparent}
+.ck:hover i{border-color:var(--grn);color:var(--grn)}.ck.on i{background:var(--grn);border-color:var(--grn);color:#fff}
+.ab{text-align:left;font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;display:grid;gap:3px;width:100%}
+.ab b{font-weight:600;line-height:1.35}.ab .nt{font-size:13.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.am{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);align-items:center}.am .chip{font-size:12.5px;padding:1px 8px}
+.ar.done b{text-decoration:line-through;color:var(--mut)}
+.bt{display:inline-flex;align-items:center;gap:5px}.bt::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c,var(--line))}
+#v-aufgaben .sh h2{margin:0;font-size:17px}
+#geld-seg{grid-template-columns:repeat(4,auto);margin:0 0 16px}
+@media(max-width:600px){#geld-seg{grid-template-columns:repeat(4,minmax(0,1fr))}#geld-seg button{font-size:13.5px;padding:8px 2px}}
+.bl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);min-height:56px}
+.bl:last-child{border-bottom:0}.bl .ab{padding:4px 0}.bl .ab span{font-size:14px;color:var(--mut)}
+.got{font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;cursor:pointer;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);margin-top:4px;min-height:32px}
+.got.ok{border-color:var(--grn);color:var(--grn);background:var(--grnbg)}.got.warn{border-color:var(--amb);color:var(--amb);background:var(--ambbg)}
 @media(max-width:600px){
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;border:0;border-top:1px solid var(--line);background:var(--pan);display:grid;grid-template-columns:repeat(7,1fr);padding:4px 2px max(6px,env(safe-area-inset-bottom))}
-nav a{flex-direction:column;gap:2px;font-size:9.6px;letter-spacing:-.01em;padding:6px 0;border-radius:12px;min-height:56px;justify-content:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;border:0;border-top:1px solid var(--line);background:var(--pan);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 2px max(6px,env(safe-area-inset-bottom))}
+nav a{flex-direction:column;gap:2px;font-size:12px;letter-spacing:0;padding:6px 0;border-radius:12px;min-height:56px;justify-content:center}
 nav svg{width:24px;height:24px}
 main.wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -220,7 +237,7 @@ main.wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache"><script>(function(){var B='1796074431';try{var q=new URLSearchParams(location.search);fetch('./index.html?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var B='(\d+)'/);if(m&&m[1]!==B&&q.get('v')!==m[1]){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})()</script></head>
+<meta http-equiv="Cache-Control" content="no-cache"><script>(function(){var B='1796127631';try{var q=new URLSearchParams(location.search);fetch('./index.html?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var B='(\d+)'/);if(m&&m[1]!==B&&q.get('v')!==m[1]){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})()</script></head>
 <body class="locked">
 <div id="lock"><div id="lock-box"><p class="mut">Lade ...</p></div></div>
 <div class="wrap">
@@ -230,31 +247,28 @@ main.wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 </header>
 <nav aria-label="Bereiche">
 <a href="#start" id="t-start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
-<a href="#konten" id="t-konten"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Konten</a>
-<a href="#toepfe" id="t-toepfe"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Töpfe</a>
-<a href="#rechnungen" id="t-rechnungen"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rechnungen</a>
+<a href="#geld" id="t-geld"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 9h18"/></svg>Geld</a>
 <a href="#vertraege" id="t-vertraege"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Verträge</a>
 <a href="#zaehler" id="t-zaehler"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M3 20h18"/></svg>Zähler</a>
-<a href="#ziele" id="t-ziele"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Ziele</a>
+<a href="#aufgaben" id="t-aufgaben"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Aufgaben</a>
 </nav>
 </div>
 
 <main class="wrap">
+<div class="seg" role="tablist" id="geld-seg" hidden><button role="tab" data-geld="konten">Konten</button><button role="tab" data-geld="toepfe">Töpfe</button><button role="tab" data-geld="rechnungen">Rechnungen</button><button role="tab" data-geld="ziele">Ziele</button></div>
 <section id="v-start">
 <div id="st-status"></div>
-<div id="spar" style="margin-top:8px"></div>
-<div class="kpis" id="kpis"></div>
-<div class="quick"><button data-act="zl:read"><span class="ico" data-i="cam"></span><span>Ablesen</span></button><button data-act="go:newct"><span class="ico" data-i="plus"></span><span>Vertrag</span></button><button data-act="go:einlesen"><span class="ico" data-i="bank"></span><span>Auszug</span></button><button data-act="go:report"><span class="ico" data-i="print"></span><span>Bericht</span></button></div>
-<div class="sh"><h2>Hinweise</h2></div>
+<div class="sh"><h2>Das ist zu tun</h2></div>
 <div class="alerts" id="alerts"></div>
+<div id="spar" style="margin-top:12px"></div>
+<div class="kpis" id="kpis"></div>
+<div class="quick"><button data-act="zl:read"><span class="ico" data-i="cam"></span><span>Ablesen</span></button><button data-act="go:newauf"><span class="ico" data-i="task"></span><span>Aufgabe</span></button><button data-act="go:einlesen"><span class="ico" data-i="bank"></span><span>Auszug</span></button><button data-act="go:newct"><span class="ico" data-i="plus"></span><span>Vertrag</span></button></div>
 <div class="sh"><h2 id="mon-h">Energie</h2><button class="lnk" data-act="go:zaehler">Zähler ›</button></div>
 <div class="mon hs" id="mon"></div>
 <div class="sh"><h2>Nächste 90 Tage</h2><button class="lnk" data-sub="termine" data-act="sub:termine">Alle ›</button></div>
 <div class="list" id="strip"></div>
 <div class="sh"><h2>Töpfe</h2><button class="lnk" data-act="go:toepfe">Alle ›</button></div>
 <div class="tiles hs" id="start-tiles"></div>
-<div class="sh"><h2>Verträge nach Bereich</h2><button class="lnk" data-act="sub:alle">Alle ›</button></div>
-<div id="donut"></div>
 <div id="hero" hidden></div><div id="start-fristen" hidden></div>
 </section>
 
@@ -276,7 +290,7 @@ main.wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 
 <section id="v-rechnungen">
 <h1 id="bill-title">Große Rechnungen im Jahr</h1>
-<p class="mut">Alles, was seltener als monatlich kommt. Tipp auf einen Monat.</p>
+<p class="mut">Alles, was seltener als monatlich kommt. Tipp auf einen Monat. Kommt eine Rechnung, tipp auf „Gekommen?“ und trag den echten Betrag ein.</p>
 <div class="pan" style="margin-top:14px"><div class="months" id="months"></div><div class="mlab" id="mlab"></div></div>
 <div class="filters" id="bill-filters"></div>
 <div class="list" id="bill-list"></div>
@@ -296,8 +310,8 @@ main.wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 </div>
 <div data-subv="termine">
 <h2 id="tl-h">Alle Termine und Laufzeiten</h2>
-<p class="mut small">Kündigungsfristen, Vertragsenden, Preisgarantien und große Rechnungen in einer Zeitleiste. Hol sie dir mit Erinnerung in deinen Handy-Kalender.</p>
-<div class="row2" style="margin:12px 0"><button class="btn pri" id="ics">In meinen Kalender übernehmen</button></div>
+<p class="mut small">Kündigungsfristen, Vertragsenden, Preisgarantien und große Rechnungen in einer Zeitleiste. Hol sie dir mit Erinnerung in deinen Handy-Kalender, zusammen mit deinen Aufgaben.</p>
+<div class="row2" style="margin:12px 0"><button class="btn pri" id="ics">Erinnerungen aufs iPhone</button></div>
 <div class="list" id="tl-list"></div>
 <div class="row2" style="margin-top:8px"><button class="btn ghost" id="tl-more"></button></div>
 <div id="tl-miss"></div>
@@ -322,6 +336,16 @@ main.wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 <div id="z-due" style="margin-top:12px"></div>
 <div class="cards" id="z-cards" style="margin-top:12px"></div>
 <div class="row2" style="margin-top:14px"><button class="btn ghost" id="z-ics">Erinnerung in den Kalender</button><button class="btn ghost" id="z-add">+ Zähler hinzufügen</button></div>
+</section>
+
+<section id="v-aufgaben">
+<h1>Aufgaben</h1>
+<p class="mut">Was im Haus und rund ums Auto regelmäßig dran ist. Abhaken, dann kommt der nächste Termin von selbst.</p>
+<div class="row2" style="margin-top:14px"><button class="btn pri" id="auf-add">+ Aufgabe</button><button class="btn ghost" id="auf-vor">Vorschläge</button></div>
+<div class="filters" id="auf-filters"></div>
+<div id="auf-list"></div>
+<div class="row2" style="margin-top:14px"><button class="btn ghost" id="auf-ics">Erinnerungen aufs iPhone</button><button class="btn ghost" id="auf-code">Code von Claude einfügen</button></div>
+<p class="note">Tipp auf den Kreis, um eine Aufgabe abzuhaken. Tipp auf den Text für Notiz, Verlauf und Bearbeiten.</p>
 </section>
 
 <section id="v-ziele">
@@ -426,7 +450,8 @@ const IC={
  upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
- stop:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'};
+ stop:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+ task:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>'};
 const icon=(k,c)=>`<span class="ico ${c||''}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.check}</svg></span>`;
 function alerts(){const A=[],T=today0();
   ctAll().forEach((v,i)=>{const f=frist(v);if(f.d&&!v.pf&&!v.ein&&f.lvl>=2)A.push({l:f.lvl===3?'bad':'warn',ic:'clock',t:`${v.n}: kündigen bis ${fd(f.d)}`,s:`Noch ${f.days} Tage. ${v.st==='ok'?'Verlängert sich sonst automatisch.':'Vorher Angebot prüfen.'}`,a:'ct:'+i})});
@@ -448,6 +473,14 @@ function alerts(){const A=[],T=today0();
   zAll().forEach((m,i)=>{const s=zStats(m),h=zHead(m,s);if(h.c==='bad'||h.c==='warn')A.push({l:h.c,ic:m.typ==='tank'?'gauge':'trend',t:`${m.n}: ${h.big}`,s:h.sub,a:'zl:'+i});else if(h.c==='ok'&&m.typ!=='einspeisung')A.push({l:'ok',ic:'check',t:`${m.n}: ${h.big}`,s:h.sub,a:'zl:'+i});const z=zInfo(m,s);if(z&&z.anom)A.push({l:'bad',p:-1,ic:'alert',t:`${m.n}: auffälliger Verbrauch im ${MONL[z.K%12]}`,s:z.anom.t,a:'zl:'+i});else if(z&&z.main&&z.main.c==='bad'&&!z.inv)A.push({l:'warn',ic:'trend',t:`${m.n}: ${MONL[z.K%12]} ${Math.round(z.main.p*100)} % über üblich`,s:'Deutlich mehr als im Vorjahr oder als für die Jahreszeit üblich. Lohnt ein Blick.',a:'zl:'+i});
   if(s.L&&!zPhoto(s.L)&&s.age<40)A.push({l:'info',ic:'cam',t:`${m.n}: Foto-Nachweis fehlt`,s:`Die Ablesung vom ${fd(pd(s.L.d))} hat kein Foto. Für Streit mit dem Anbieter lieber nachholen.`,a:'zl:'+i})});
   ctAll().forEach((v,i)=>{if(v.st!=='gekuendigt'||!v.ende||v.nf)return;const d=pd(v.ende),days=Math.round((d-T)/864e5);if(days>=0&&days<=150)A.push({l:days<=45?'warn':'info',ic:'stop',t:`${v.n} endet am ${fd(d)}`,s:`Gekündigt. Ist der Anschluss geregelt? Noch ${days} Tage.`,a:'ct:'+i})});
+  {const O=aufAll().filter(a=>!a.done&&a.f),over=O.filter(a=>aufDays(a)<0).sort((a,b)=>a.f<b.f?-1:1),wk=O.filter(a=>{const d=aufDays(a);return d>=0&&d<=7});
+    over.slice(0,3).forEach(a=>A.push({l:'warn',ic:'task',t:a.n,s:`${aufWhen(a)}. Tippen, dann abhaken.`,a:'auf:'+a.id}));
+    if(over.length>3)A.push({l:'warn',ic:'task',t:`${over.length-3} weitere Aufgaben überfällig`,s:over.slice(3,7).map(a=>a.n).join(', '),a:'go:aufgaben'});
+    if(wk.length)A.push({l:'info',ic:'task',t:wk.length===1?`Diese Woche: ${wk[0].n}`:`${wk.length} Aufgaben diese Woche`,s:wk.length===1?aufWhen(wk[0]):wk.map(a=>a.n).join(', '),a:wk.length===1?'auf:'+wk[0].id:'go:aufgaben'})}
+  {const P=S.rechnungen.map((r,i)=>({r,i,D:billDue(r)})).filter(x=>billOpen(x.r)),late=P.filter(x=>x.D.getFullYear()*12+x.D.getMonth()<cy*12+cm-1),cur=P.filter(x=>+x.r.m===cm);
+    late.slice(0,2).forEach(x=>A.push({l:'warn',ic:'wallet',t:`${x.r.n}: Ist die Rechnung gekommen?`,s:`Geplant im ${MONL[x.D.getMonth()]} mit ${fmt(x.r.b)}. Betrag eintragen, dann stimmt der Plan.`,a:'bg:'+x.i}));
+    if(late.length>2)A.push({l:'warn',ic:'wallet',t:`${late.length-2} weitere Rechnungen nicht abgehakt`,s:late.slice(2,6).map(x=>x.r.n).join(', '),a:'bill:0'});
+    if(cur.length)A.push({l:'info',ic:'wallet',t:`Diesen Monat geplant: ${cur.length===1?cur[0].r.n:cur.length+' Rechnungen'}`,s:`${cur.map(x=>x.r.n).slice(0,4).join(', ')}, zusammen ${fmt(sum(cur.map(x=>x.r)))}. Abhaken, wenn bezahlt.`,a:'bill:'+cm})}
   {const u=luft();if(!u.aus)A.push(u.done?{l:'ok',ic:'fan',t:`Lüftung steht auf ${u.mode}`,s:`Erledigt am ${fd(pd(u.am))}. Nächster Wechsel am ${fd(u.next)}: ${u.other}.`,a:'lu:'}:{l:'warn',ic:'fan',t:`Lüftung auf ${u.mode} stellen`,s:LU_WHY[u.mode]+' Tippen, wenn erledigt.',a:'lu:'})}
   const ord={bad:0,warn:1,info:2,ok:3};return A.sort((a,b)=>(a.p||0)-(b.p||0)||ord[a.l]-ord[b.l])}
 function alertRow(x){return`<button class="al ${x.l}" data-act="${esc(x.a)}">${icon(x.ic,x.l)}<span class="t"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span><span class="chev">›</span></button>`}
@@ -461,6 +494,8 @@ function doAct(a){const[k,v]=a.split(/:(.*)/s);
   else if(k==='zl'){if(v==='read'){const D=zDue();go('zaehler');if(zAll().length)setTimeout(()=>zRead(zAll().indexOf(D[0]||zAll()[0]),true),80)}else{go('zaehler');setTimeout(()=>zDetail(+v),80)}}
   else if(k==='sp'){openSpar()}
   else if(k==='lu'){luSheet()}
+  else if(k==='auf'){go('aufgaben');setTimeout(()=>aufShow(v),60)}
+  else if(k==='bg'){selMonth=0;go('rechnungen');setTimeout(()=>billGot(+v),60)}
   else if(k==='al'){alAll=true;renderStart();setTimeout(()=>$('alerts').scrollIntoView({block:'start',behavior:'smooth'}),30)}}
 let alAll=false;
 function renderStart(){
@@ -655,7 +690,84 @@ function luIcs(){const y=today0().getFullYear(),st=new Date().toISOString().repl
   const ev=(mon,t,d)=>['BEGIN:VEVENT',`UID:gc-lueftung-${mon}@geld-cockpit`,`DTSTAMP:${st}`,`DTSTART:${y}${mon}01T100000`,`DTEND:${y}${mon}01T101500`,'RRULE:FREQ=YEARLY',`SUMMARY:${t}`,`DESCRIPTION:${d}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${t}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'];
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cockpit//DE'].concat(ev('10','Lüftung auf Umluft stellen','Herbst und Winter: Umluft spart Heizöl. Danach im Cockpit abhaken.'),ev('04','Lüftung auf Frischluft stellen','Frühling und Sommer: Frischluft. Danach im Cockpit abhaken.'),['END:VCALENDAR']).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lueftung-erinnerung.ics';document.body.appendChild(a);a.click();a.remove();toast('Öffne die Datei und tipp auf „Hinzufügen“. Dann erinnert dich dein Kalender jedes Jahr am 1. Oktober und am 1. April um 10 Uhr.')}
-function renderMon(){if(!$('mon'))return;const Z=zAll();if(!Z.length){$('mon').innerHTML='';$('mon-h').hidden=true;return}$('mon-h').hidden=false;
+/* ---------- Aufgaben: wiederkehrend, mit Bereich und Notiz ---------- */
+const BER={innen:['Innen','#6b7fa8'],aussen:['Außen','#b07a4f'],keller:['Keller','#7d7a72'],garten:['Garten','#7a8f6a'],auto:['Auto','#9a6b6b'],sonst:['Sonstiges','#a89a5b']};
+const WDH=[[0,'Einmalig'],[1,'Monatlich'],[3,'Alle 3 Monate'],[6,'Halbjährlich'],[12,'Jährlich'],[24,'Alle 2 Jahre']];
+const wTxt=w=>(WDH.find(x=>x[0]===+w)||[0,'Alle '+w+' Monate'])[1];
+const aufAll=()=>(S.aufgaben||[]);
+const aufId=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>x.toString(16).padStart(2,'0')).join('');
+let aufBer='';
+function addM(s,n,tag){const d=pd(s),y=d.getFullYear(),m=d.getMonth()+n,day=tag||d.getDate(),dim=new Date(y,m+1,0).getDate();return iso(new Date(y,m,Math.min(day,dim)))}
+const aufDays=a=>a.f?Math.round((pd(a.f)-today0())/864e5):null;
+function aufState(a){if(a.done)return'done';const d=aufDays(a);if(d==null)return'irg';return d<0?'over':d<=7?'week':d<=31?'month':'later'}
+const AGRP={over:['Überfällig','bad'],week:['In den nächsten 7 Tagen','warn'],month:['In den nächsten 4 Wochen','neu'],later:['Später','neu'],irg:['Irgendwann, ohne Termin','neu'],done:['Erledigt','ok']};
+function aufWhen(a){if(a.done)return`Erledigt am ${fd(pd(a.done))}`;const d=aufDays(a);if(d==null)return'Ohne Termin';return d<0?`${d===-1?'Seit gestern':'Seit '+(-d)+' Tagen'} fällig`:d===0?'Heute fällig':d===1?'Morgen fällig':d<=60?`In ${d} Tagen, ${fd(pd(a.f))}`:fd(pd(a.f))}
+function luTask(){const u=luft();if(u.aus)return null;return{lu:1,id:'lu',n:u.done?`Lüftung auf ${u.other} stellen`:`Lüftung auf ${u.mode} stellen`,f:iso(u.done?u.next:u.start),w:6,b:'innen',t:u.done?`Steht seit ${fd(pd(u.am))} auf ${u.mode}.`:LU_WHY[u.mode]}}
+function aufTick(id){
+  if(id==='lu'){const u=luft();if(u.done){luSheet();return}const L=S.lueftung=S.lueftung||{};L.ok=u.key;L.am=iso(today0());commit(`Lüftung steht auf ${u.mode}`);return}
+  const a=aufAll().find(x=>x.id===id);if(!a)return;const bak=JSON.stringify(a),T=today0();
+  if(a.done){delete a.done;commit(`„${a.n}“ ist wieder offen`);return}
+  a.h=[iso(T)].concat(a.h||[]).slice(0,12);
+  if(+a.w>0){let d=a.f||iso(T);do{d=addM(d,+a.w,a.tag)}while(pd(d)<=T);a.f=d}else a.done=iso(T);
+  commit('',true);toast(+a.w>0?`Erledigt. Nächstes Mal am ${fd(pd(a.f))}.`:'Erledigt.','Rückgängig',()=>{Object.keys(a).forEach(k=>delete a[k]);Object.assign(a,JSON.parse(bak));commit('Rückgängig gemacht')})}
+function aufShow(id){if(id==='lu'){luSheet();return}const a=aufAll().find(x=>x.id===id);if(!a)return;const st=aufState(a),B=BER[a.b]||BER.sonst;
+  $('sheet').innerHTML=`<div class="row2" style="justify-content:space-between;align-items:start;flex-wrap:nowrap"><h3 id="sheet-title" style="font-size:20px">${esc(a.n)}</h3><button class="icon" id="s-x" aria-label="Schließen">✕</button></div>
+  <div class="am"><span class="chip ${AGRP[st][1]}">${esc(aufWhen(a))}</span><span class="bt" style="--c:${B[1]}">${B[0]}</span><span>${+a.w?'↻ '+wTxt(a.w):'Einmalig'}</span></div>
+  ${a.t?`<p style="white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px 12px">${esc(a.t)}</p>`:''}
+  <p class="small mut">${(a.h||[]).length?'Zuletzt erledigt: '+a.h.slice(0,5).map(d=>fd(pd(d))).join(', '):'Noch nie abgehakt.'}</p>
+  <div class="row2"><button class="btn pri" id="au-ok">${a.done?'Wieder öffnen':'✓ Erledigt'}</button><button class="btn ghost" id="au-ed">Bearbeiten</button>${!a.done&&a.f&&+a.w>0?`<button class="btn ghost" id="au-skip">Diesmal auslassen</button>`:''}</div>`;
+  $('sheet-bg').classList.add('on');$('s-x').onclick=closeSheet;$('au-ok').onclick=()=>{closeSheet();aufTick(id)};$('au-ed').onclick=()=>aufEdit(id);
+  if($('au-skip'))$('au-skip').onclick=()=>{let d=a.f;do{d=addM(d,+a.w,a.tag)}while(pd(d)<=today0());a.f=d;closeSheet();commit(`Ausgelassen. Nächstes Mal am ${fd(pd(d))}.`)}}
+function aufEdit(id,pre){const isNew=id==null,a=isNew?Object.assign({n:'',b:aufBer||'innen',w:12,f:'',t:''},pre||{}):aufAll().find(x=>x.id===id);if(!a)return;
+  sheet(isNew?'Neue Aufgabe':'Aufgabe bearbeiten',[{l:'Was ist zu tun?',v:a.n},{l:'Bereich',type:'select',v:a.b,opts:Object.entries(BER).map(([k,x])=>[k,x[0]])},{l:'Wiederholung',type:'select',v:String(+a.w||0),opts:WDH.map(([w,t])=>[String(w),t])},{l:'Nächster Termin',type:'date',v:a.f||'',hint:'Leer lassen, wenn es keinen festen Termin gibt. Dann steht die Aufgabe unter „Irgendwann“.'},{l:'Notiz',type:'area',v:a.t||''}],
+  v=>{const o={n:String(v[0]||'').trim().slice(0,120)||'Aufgabe',b:BER[v[1]]?v[1]:'sonst',w:+v[2]||0,f:/^\d{4}-\d{2}-\d{2}$/.test(v[3]||'')?v[3]:'',t:String(v[4]||'').trim().slice(0,800)};if(o.f)o.tag=pd(o.f).getDate();
+    if(isNew){o.id=aufId();S.aufgaben=S.aufgaben||[];S.aufgaben.push(o)}else{Object.assign(a,o);if(!o.f)delete a.tag;if(a.done&&o.f&&pd(o.f)>=today0())delete a.done}},
+  isNew?null:()=>{S.aufgaben=aufAll().filter(x=>x!==a)})}
+const AUF_VOR=[
+ ['Rauchmelder testen','innen',12,'Prüfknopf an jedem Melder drücken, bis es piept. Klingt er schwach, Batterie tauschen.',[0,15]],
+ ['Heizung warten lassen','keller',12,'Vor dem Winter beim Heizungsbauer melden. Ein sauber eingestellter Brenner spart Öl.',[7,15]],
+ ['Öltank und Leitungen prüfen','keller',12,'Riecht es nach Öl? Flecken am Boden oder an den Leitungen? Dann Fachbetrieb rufen.',[8,1]],
+ ['Filter der Lüftungsanlage wechseln','innen',6,'Verschmutzte Filter bremsen die Luft und kosten Strom.',[3,1]],
+ ['Wasserhähne außen abdrehen und entleeren','garten',12,'Vor dem ersten Frost. Innen absperren, außen aufdrehen, damit das Wasser rausläuft.',[9,15]],
+ ['Wasserhähne außen wieder aufdrehen','garten',12,'Wenn kein Frost mehr kommt.',[3,15]],
+ ['Dachrinnen reinigen','aussen',12,'Nach dem Laubfall. Verstopfte Rinnen laufen über und machen die Fassade nass.',[10,1]],
+ ['Rückspülfilter der Wasserleitung spülen','keller',6,'Steht meist direkt hinter der Wasseruhr.',[5,1]],
+ ['Flusensieb der Waschmaschine reinigen','keller',3,'',null],
+ ['Gefriertruhe abtauen','keller',12,'Eis kostet Strom. Am besten an einem kalten Tag, dann bleibt das Gefriergut draußen kühl.',[1,1]],
+ ['Winterreifen aufziehen','auto',12,'Faustregel: von O bis O, also Oktober bis Ostern. Profil prüfen, mindestens 4 mm.',[9,15]],
+ ['Sommerreifen aufziehen','auto',12,'',[3,15]],
+ ['TÜV (Hauptuntersuchung)','auto',24,'Monat und Jahr stehen auf der Plakette hinten am Auto. Termin bitte selbst eintragen.',null],
+ ['Verbandkasten und Warndreieck prüfen','auto',12,'Ablaufdatum am Verbandkasten anschauen.',[3,1]],
+ ['Feuerlöscher prüfen lassen','innen',24,'Datum steht auf dem Prüfaufkleber.',null],
+ ['PV-Anlage anschauen','aussen',12,'Wechselrichter ohne Fehlermeldung? Module sichtbar verschmutzt?',[3,1]],
+ ['Steuererklärung abgeben','sonst',12,'Ohne Steuerberater ist die Frist meist der 31. Juli.',[6,31]],
+ ['Ausweis oder Reisepass läuft ab','sonst',0,'Neuen Ausweis etwa zwei Monate vorher beantragen. Datum bitte selbst eintragen.',null],
+ ['Garantie läuft ab','sonst',0,'Vorher prüfen, ob noch alles funktioniert. Datum bitte selbst eintragen.',null]];
+function aufVor(){const have=new Set(aufAll().map(a=>a.n.toLowerCase()));
+  $('sheet').innerHTML=`<div class="row2" style="justify-content:space-between"><h3 id="sheet-title" style="font-size:20px">Vorschläge</h3><button class="icon" id="s-x" aria-label="Schließen">✕</button></div><p class="small mut">Typische Aufgaben rund um Haus und Auto. Tipp auf einen Vorschlag, prüf Termin und Wiederholung und speichere.</p><div class="list">${AUF_VOR.map((x,j)=>`<button class="li" data-vor="${j}"><span class="sw" style="background:${BER[x[1]][1]}"></span><span class="t">${esc(x[0])}<span>${BER[x[1]][0]} · ${wTxt(x[2])}</span></span><span class="small" style="color:var(--grn);font-weight:700;white-space:nowrap">${have.has(x[0].toLowerCase())?'✓ drin':'+ dazu'}</span></button>`).join('')}</div>`;
+  $('sheet-bg').classList.add('on');$('s-x').onclick=closeSheet;
+  $('sheet').querySelectorAll('[data-vor]').forEach(b=>b.onclick=()=>{const x=AUF_VOR[+b.dataset.vor];let f='';if(x[4]){const T=today0();let d=new Date(T.getFullYear(),x[4][0],x[4][1]);if(d<=T)d=new Date(T.getFullYear()+1,x[4][0],x[4][1]);f=iso(d)}else if(x[2]&&x[2]<12)f=iso(new Date(today0().getTime()+7*864e5));aufEdit(null,{n:x[0],b:x[1],w:x[2],t:x[3],f})})}
+function renderAuf(){if(!$('auf-list'))return;const L=aufAll().slice(),lu=luTask();if(lu)L.push(lu);
+  const cnt={};L.forEach(a=>{if(!a.done)cnt[a.b]=(cnt[a.b]||0)+1});if(aufBer&&!L.some(a=>a.b===aufBer))aufBer='';
+  $('auf-filters').innerHTML=L.length?[['','Alle']].concat(Object.keys(BER).filter(k=>L.some(a=>a.b===k)).map(k=>[k,BER[k][0]])).map(([k,n])=>`<button class="fchip" aria-pressed="${aufBer===k}" data-aufb="${k}">${esc(n)}${k?` · ${cnt[k]||0}`:''}</button>`).join(''):'';
+  const G={};L.filter(a=>!aufBer||a.b===aufBer).forEach(a=>{const s=aufState(a);(G[s]=G[s]||[]).push(a)});
+  const by=(a,b)=>(a.f||'9')<(b.f||'9')?-1:(a.f||'9')>(b.f||'9')?1:a.n.localeCompare(b.n,'de');
+  const row=a=>{const B=BER[a.b]||BER.sonst,st=aufState(a);return`<div class="ar${a.done?' done':''}"><button class="ck${a.done?' on':''}" data-auft="${a.id}" aria-label="${a.done?'Wieder öffnen':'Abhaken'}: ${esc(a.n)}"><i>✓</i></button><button class="ab" data-aufs="${a.id}"><b>${esc(a.n)}</b>${a.t?`<span class="nt">${esc(a.t)}</span>`:''}<span class="am">${st==='irg'?'':`<span class="chip ${AGRP[st][1]}">${esc(aufWhen(a))}</span>`}${+a.w?`<span>↻ ${wTxt(a.w)}</span>`:''}${aufBer?'':`<span class="bt" style="--c:${B[1]}">${B[0]}</span>`}</span></button></div>`};
+  let h=['over','week','month','later','irg'].filter(k=>G[k]).map(k=>`<div class="sh"><h2>${AGRP[k][0]} <span class="mut" style="font-weight:500">· ${G[k].length}</span></h2></div><div class="list">${G[k].sort(by).map(row).join('')}</div>`).join('');
+  if(G.done)h+=`<details style="margin-top:20px"><summary>Erledigt · ${G.done.length}</summary><div class="list" style="margin-bottom:6px">${G.done.sort((a,b)=>a.done<b.done?1:-1).map(row).join('')}</div></details>`;
+  $('auf-list').innerHTML=h||`<div class="pan" style="margin-top:14px"><b>Noch keine Aufgaben</b><p class="small mut" style="margin-top:6px">Tipp auf „+ Aufgabe“ oder schau bei „Vorschläge“. Deine Liste aus einer anderen Erinnerungs-App kannst du dir in Claude als Cockpit-Code geben lassen und hier mit „Code von Claude einfügen“ übernehmen.</p></div>`}
+const aufIcs=()=>icsExport();
+function normAuf(x){if(!x||!x.n)return null;const WW={einmalig:0,monat:1,monatlich:1,quartal:3,halbjahr:6,halbjaehrlich:6,jahr:12,jaehrlich:12,'2jahre':24};
+  let w=typeof x.w==='string'&&!/^\d+$/.test(x.w)?WW[norm(x.w).replace(/[^a-z0-9]/g,'')]:+x.w;if(w==null||isNaN(w)||w<0||w>120)w=0;
+  const b=norm(x.b||'').replace(/[^a-z]/g,''),o={n:String(x.n).trim().slice(0,120),b:BER[b]?b:'sonst',w:Math.round(w),f:/^\d{4}-\d{2}-\d{2}$/.test(x.f||'')?x.f:'',t:String(x.t||'').trim().slice(0,800)};if(o.f)o.tag=pd(o.f).getDate();return o}
+function aufImport(L){S.aufgaben=S.aufgaben||[];let n=0,u=0;(Array.isArray(L)?L:[L]).forEach(x=>{const o=normAuf(x);if(!o)return;const ex=S.aufgaben.find(a=>a.n.toLowerCase()===o.n.toLowerCase());if(ex){Object.assign(ex,o);if(!o.f)delete ex.tag;delete ex.done;u++}else{o.id=aufId();S.aufgaben.push(o);n++}});return{n,u}}
+/* ---------- Rechnungen abhaken ---------- */
+function billDue(r){const m=+r.m;return new Date(m<=cm?cy:cy-1,m-1,1)}
+function billOpen(r){if(!S.rgStart)S.rgStart=iso(new Date(cy,cm-1,1));const D=billDue(r);return D>=pd(S.rgStart)&&r.got!==D.getFullYear()}
+function billGot(i){const r=S.rechnungen[i];if(!r)return;const y=billDue(r).getFullYear(),has=r.got===y&&r.gb!=null;
+  sheet(`${r.n}, ${MONL[r.m-1]} ${y}`,[{type:'info',v:`Geplant sind ${fmt(r.b)}. Trag ein, was wirklich auf der Rechnung stand. Weicht es ab, übernimmt das Cockpit den Betrag in den Plan fürs nächste Jahr, und die Töpfe rechnen damit.`},{l:'Betrag laut Rechnung in €',type:'number',v:has?r.gb:r.b}],
+  v=>{const b=Math.round((+v[1]||0)*100)/100;r.got=y;r.gb=b;r.gd=iso(today0());if(b>0&&Math.abs(b-r.b)>=Math.max(1,r.b*.02)){r.alt=+r.b;r.b=b}},null,'Rechnung ist gekommen')}
+function renderMon(){if(!$('mon'))return;const Z=zAll();if(!Z.length&&luft().aus){$('mon').innerHTML='';$('mon-h').parentNode.hidden=true;return}$('mon-h').parentNode.hidden=false;
   setTimeout(()=>zThumbs($('mon')),0);$('mon').innerHTML=Z.map((m,i)=>{const s=zStats(m),h=zHead(m,s);const ph=zPhoto(s.L);
     return`<button class="mt ${h.c}" data-act="zl:${i}"><span class="mtn"><span class="sw" style="background:${m.f}"></span>${esc(m.n)}${m.typ==='tank'?' · Winter-Check':s.ab?' · Abschlag-Check':m.rx?' · Plan-Check':''}</span><b>${esc(h.big)}</b>${(()=>{const z=zInfo(m,s);return z&&z.main?`<span class="mtm" style="color:${ARC[z.anom?z.anom.c:z.main.c]}">${z.anom?'⚠ Auffällig, bitte prüfen':`${z.main.a} ${MONL[z.K%12]}: ${z.main.c==='ok'?'gut unterwegs':z.main.p>0?'+'+Math.round(z.main.p*100)+' % zu üblich':''}`}</span>`:''})()}<span class="mts">${esc(h.sub)}</span><span class="mtf ${ph?'':'no'}">${ph?`<span class="zth xs" data-thumb="${i}|${s.L.d}"><span class="zok">✓</span></span>`:icon('cam')}${s.L?(ph?`Foto-Nachweis vom ${fd(pd(s.L.d))}`:'Letzte Ablesung ohne Foto'):'Noch nicht abgelesen'}</span></button>`}).join('')+luBox()}
 async function zProof(i){const m=zAll()[i];if(!m)return;const R=zSorted(m).reverse();closeSheet();toast('Nachweis wird erstellt ...');
@@ -720,6 +832,7 @@ function printReport(type){
   if(type==='jahr'||type==='vertraege'){const L=ctAll().slice().sort((a,b)=>(a.k>b.k?1:-1)||b.b-a.b);out+=h('Alle Verträge')+tb(['Vertrag','Anbieter','Bereich','im Jahr','Kündigen bis','Status'],L.map(v=>{const f=frist(v);return[esc(v.n),esc(v.a||''),(KAT[v.k]||[''])[0],(v.ein?'+ ':'')+fmt(v.b),f.d?fd(f.d):esc(f.t),v.pf?'Pflicht':(STX[v.st]||STX.ok)[1]]}))}
   if(type==='jahr'||type==='fristen'){const lim=new Date(T);lim.setMonth(lim.getMonth()+24);const D=allDates().filter(x=>x.d<=lim);out+=h('Fristen und Termine')+tb(['Datum','Was','Hinweis'],D.map(x=>[fd(x.d),esc(x.t),esc(x.s)]))}
   if(type==='jahr'||type==='versicherungen'){const L=ctAll().filter(v=>v.cov&&v.cov.length);out+=h('Versicherungen und Leistungen')+L.map(v=>`<div class="rcard"><b>${esc(v.n)}</b> · ${esc(v.a||'')} · ${fmt(v.b)} im Jahr<ul>${v.cov.map(c=>`<li><span class="m${c[1]}">${c[1]===1?'✓':c[1]===2?'!':'✗'}</span> ${esc(c[0])}${c[2]?` <small>(${esc(c[2])})</small>`:''}</li>`).join('')}</ul></div>`).join('')}
+  if(type==='jahr'&&aufAll().length){const L=aufAll().filter(a=>!a.done).sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:1);out+=h('Aufgaben')+tb(['Fällig','Aufgabe','Bereich','Wiederholung'],L.map(a=>[a.f?fd(pd(a.f)):'ohne Termin',esc(a.n),(BER[a.b]||BER.sonst)[0],+a.w?wTxt(a.w):'einmalig']))}
   if(type==='jahr'&&S.ziele.length)out+=h('Ziele')+tb(['Ziel','Kosten','Wunschtermin'],S.ziele.map(g=>[esc(g.n),g.b?fmt(g.b):'-',g.wunsch||'-']));
   out+=`<p class="rnote">Erstellt mit dem Cockpit. Alle Angaben ohne Gewähr.</p>`;
   $('report').innerHTML=out;setTimeout(()=>window.print(),100)}
@@ -754,7 +867,7 @@ function renderBills(){
   const pk=tot.indexOf(Math.max(...tot));$('bill-title').textContent=`Im ${MONL[pk]} kommen mit ${fmt(tot[pk])} die meisten Rechnungen`;
   $('bill-filters').innerHTML=[{id:'',n:'Alle Töpfe'}].concat(tp).map(p=>`<button class="fchip" aria-pressed="${selPot===p.id}" data-fpot="${p.id}">${esc(p.n)}</button>`).join('')+(selMonth?`<button class="fchip" aria-pressed="true" data-month="0">${MONL[selMonth-1]} ×</button>`:'');
   const L=S.rechnungen.map((r,i)=>({...r,i})).filter(r=>(!selPot||r.t===selPot)&&(!selMonth||+r.m===selMonth)).sort((a,b)=>(((+a.m-cm+11)%12)-((+b.m-cm+11)%12))||b.b-a.b);
-  let html='',last=0;L.forEach(r=>{if(+r.m!==last){last=+r.m;const g=L.filter(x=>+x.m===last);html+=`<div class="ghead"><span>${MONL[last-1]}</span><span>${fmt(sum(g))}</span></div>`}const p=pot(r.t)||{};html+=`<button class="li" data-edit-bill="${r.i}"><span class="sw" style="background:${p.f}"></span><span class="t">${esc(r.n)}<span>Topf ${esc(p.n)}</span></span><span class="num">${fmt(r.b)}</span></button>`});
+  let html='',last=0;L.forEach(r=>{if(+r.m!==last){last=+r.m;const g=L.filter(x=>+x.m===last);html+=`<div class="ghead"><span>${MONL[last-1]}</span><span>${fmt(sum(g))}</span></div>`}const p=pot(r.t)||{},D=billDue(r),y=D.getFullYear(),op=billOpen(r),paid=r.got===y;html+=`<div class="bl"><span class="sw" style="background:${p.f}"></span><button class="ab" data-edit-bill="${r.i}"><b style="font-weight:500">${esc(r.n)}</b><span>Topf ${esc(p.n)}${r.alt&&+r.b!==+r.alt?` · vorher ${fmt(r.alt)}`:''}</span></button><span class="num">${fmt(r.b)}${paid?`<br><button class="got ok" data-bill-got="${r.i}" aria-label="Rechnung ${y} ändern">✓ ${y}: ${fmt(r.gb)}</button>`:op?`<br><button class="got warn" data-bill-got="${r.i}">Gekommen?</button>`:''}</span></div>`});
   $('bill-list').innerHTML=html||`<p class="li mut">Keine Rechnung in dieser Auswahl.</p>`;
   $('bill-sum').textContent=`Im ganzen Jahr ${fmt(sum(S.rechnungen))}, also ${fmt(sum(S.rechnungen)/12)} pro Monat.`;
 }
@@ -867,16 +980,21 @@ function renderContracts(){
 function ctAdd(){$('sheet').innerHTML=`<div class="row2" style="justify-content:space-between"><h3 id="sheet-title" style="font-size:20px">Neuer Vertrag</h3><button class="icon" id="s-x" aria-label="Schließen">✕</button></div>
   <div class="list"><button class="li" id="ca-self">${icon('plus')}<span class="t"><b>Selbst eintragen</b><span>Name, Kosten und Laufzeit eingeben</span></span><span class="chev">›</span></button>
   <button class="li" id="ca-code">${icon('doc')}<span class="t"><b>Code von Claude einfügen</b><span>Vertrag in Claude auswerten lassen, Code hier einfügen</span></span><span class="chev">›</span></button></div>
-  <details><summary>So geht es mit Claude</summary><p class="small">1. Öffne in Claude das Projekt „Cockpit“. 2. Lade den Vertrag als PDF oder Foto hoch und schreib „Bitte als Cockpit-Code“. 3. Kopiere den Code und füge ihn hier ein. Das Dokument selbst hängst du danach am Vertrag an, dann liegt es verschlüsselt bei dir.</p></details>`;
+  <details><summary>So geht es mit Claude</summary><p class="small">1. Öffne in Claude das Projekt zum Cockpit. 2. Lade den Vertrag als PDF oder Foto hoch und schreib „Bitte als Cockpit-Code“. 3. Kopiere den Code und füge ihn hier ein. Das Dokument selbst hängst du danach am Vertrag an, dann liegt es verschlüsselt bei dir.</p></details>`;
   $('sheet-bg').classList.add('on');$('s-x').onclick=closeSheet;$('ca-self').onclick=()=>editContract(null);
-  $('ca-code').onclick=()=>{$('sheet').innerHTML=`<h3 id="sheet-title" style="font-size:20px">Code von Claude einfügen</h3><textarea id="cc" rows="7" placeholder='{"n":"Hausrat","a":"…"}' aria-label="Code"></textarea><p class="small" id="cc-msg"></p><div class="row2"><button class="btn pri" id="cc-ok">Übernehmen</button><button class="btn ghost" id="s-x">Abbrechen</button></div>`;$('s-x').onclick=closeSheet;
-    $('cc-ok').onclick=()=>{try{let o=JSON.parse($('cc').value.trim().replace(/^```(json)?|```$/g,''));let R=Array.isArray(o)?o:o.vertraege||o.zaehler?(o.vertraege||[]):[o];const ZL=Array.isArray(o)?[]:o.zaehler||[];if(!R.length&&!ZL.length)throw 0;S.vertraege=S.vertraege||[];const msg=[];let last=-1;if(ZL.length){const n=zImport(ZL);msg.push(`${n} Zählerstände übernommen`)}
+  $('ca-code').onclick=()=>codeSheet()}
+function codeSheet(){$('sheet').innerHTML=`<h3 id="sheet-title" style="font-size:20px">Code von Claude einfügen</h3><p class="small mut">Für Verträge, Zählerstände und Aufgaben. Im Claude-Projekt Dokument, Bildschirmfoto oder Liste hochladen und „Bitte als Cockpit-Code“ schreiben.</p><textarea id="cc" rows="7" placeholder='{"n":"Hausrat","a":"…"}' aria-label="Code"></textarea><p class="small" id="cc-msg"></p><div class="row2"><button class="btn pri" id="cc-ok">Übernehmen</button><button class="btn ghost" id="s-x">Abbrechen</button></div>`;$('sheet-bg').classList.add('on');$('s-x').onclick=closeSheet;
+  $('cc-ok').onclick=()=>{try{const o=JSON.parse($('cc').value.trim().replace(/^```(json)?|```$/g,''));if(!o||typeof o!=='object')throw 0;const multi=!Array.isArray(o)&&!!(o.vertraege||o.zaehler||o.aufgaben);
+      const R=Array.isArray(o)?o:multi?(o.vertraege||[]):[o],ZL=multi?(o.zaehler||[]):[],AL=multi?(o.aufgaben||[]):[];if(!R.length&&!ZL.length&&!AL.length)throw 0;
+      S.vertraege=S.vertraege||[];const msg=[];let last=-1;R.forEach(normCt);
+      if(ZL.length){const n=zImport(ZL);msg.push(`${n} Zählerstände übernommen`)}
+      if(AL.length){const r=aufImport(AL);msg.push(`${r.n} ${r.n===1?'Aufgabe':'Aufgaben'} neu${r.u?`, ${r.u} aktualisiert`:''}`)}
       R.forEach(x=>{const c=normCt(x);let i=-1;
         if(x.ers){const re=new RegExp(String(x.ers).slice(0,80),'i');const hits=S.vertraege.map((v,j)=>[v,j]).filter(([v])=>v.k===c.k&&re.test(v.n+' '+v.a));if(hits.length)i=hits[0][1];
           if(+x.rb>0){const rr=S.rechnungen.filter(r=>re.test(r.n));if(rr.length){rr.forEach(r=>{if(+r.b!==+x.rb)r.alt=+r.b;r.b=+x.rb;if(x.rm)r.m=+x.rm});msg.push('Rechnung angepasst')}}}
         if(i>=0){const v=S.vertraege[i];c.docs=v.docs;if(!c.url&&v.url)c.url=v.url;if(+v.b!==c.b)c.alt=+v.b;S.vertraege[i]=c;last=i;msg.unshift(`${c.n} aktualisiert`)}
         else{S.vertraege.push(c);last=S.vertraege.length-1;msg.unshift(`${c.n} hinzugefügt`)}});
-      closeSheet();if(last>=0){go('vertraege');showSub('alle');setTimeout(()=>openContract(last),300)}else go('zaehler');commit(msg.join(', '))}catch(e){$('cc-msg').textContent='Der Code ist nicht lesbar. Bitte vollständig kopieren.'}}}}
+      closeSheet();if(last>=0){go('vertraege');showSub('alle');setTimeout(()=>openContract(last),300)}else go(AL.length?'aufgaben':'zaehler');commit(msg.join(', '))}catch(e){$('cc-msg').textContent='Der Code ist nicht lesbar. Bitte vollständig kopieren.'}}}
 function normCt(x){if(!x||!x.n)throw 0;const num=v=>+String(v??0).replace(',','.')||0;const o={n:String(x.n).slice(0,80),a:String(x.a||'').slice(0,60),k:KAT[x.k]?x.k:'haus',b:num(x.b),rh:RH[x.rh]?x.rh:'jahr',wo:x.wo&&(x.wo==='giro'||pot(x.wo))?x.wo:'giro',ende:/^\d{4}-\d{2}-\d{2}$/.test(x.ende||'')?x.ende:'',frist:[0,1,3].includes(+x.frist)?+x.frist:1,st:STX[x.st]?x.st:'pruefen',tipp:String(x.tipp||'').slice(0,600)};
   if(Array.isArray(x.cov))o.cov=x.cov.slice(0,20).map(c=>[String(c[0]).slice(0,120),[0,1,2].includes(+c[1])?+c[1]:1,String(c[2]||'').slice(0,200)]);
   if(Array.isArray(x.must))o.must=x.must.slice(0,12).map(m=>String(m).slice(0,120));
@@ -915,13 +1033,14 @@ function renderTimeline(){const D=allDates(),T=today0(),lim=new Date(T);lim.setM
   const miss=ctAll().map((v,i)=>({v,i})).filter(x=>!x.v.pf&&!x.v.ein&&!x.v.ende&&!(x.v.k==='abo'&&x.v.rh==='monat'&&!x.v.frist)&&!x.v.ohneEnde);
   $('tl-miss').innerHTML=miss.length?`<h3 style="margin:18px 0 8px">Hier fehlt noch die Laufzeit</h3><p class="small mut" style="margin-bottom:8px">Ohne Laufzeit kann dich das Cockpit nicht rechtzeitig warnen. Tipp drauf und trag sie ein.</p><div class="list">${miss.map(x=>`<button class="li" data-edit-ct="${x.i}"><span class="sw" style="background:var(--line)"></span><span class="t">${esc(x.v.n)}<span>${esc(x.v.a||'Anbieter fehlt')}</span></span><span class="small">Eintragen ›</span></button>`).join('')}</div>`:'<p class="chip ok" style="margin-top:12px">Bei allen Verträgen ist die Laufzeit eingetragen</p>';
 }
-function icsExport(){const D=allDates().filter(x=>x.k!=='rech');const p=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
-  const esc2=s=>String(s).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  const ev=D.map((x,j)=>{const e=new Date(x.d);e.setDate(e.getDate()+1);const alarms=x.k==='kuend'?['P42D','P7D','P1D']:x.k==='lu'?['P0D']:['P30D'];
-    return['BEGIN:VEVENT',`UID:gc-${p(x.d)}-${j}-${x.k}@geld-cockpit`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${p(x.d)}`,`DTEND;VALUE=DATE:${p(e)}`,`SUMMARY:${esc2(x.t)}`,`DESCRIPTION:${esc2(x.s+(x.v&&x.v.tipp?'\n'+x.v.tipp:''))}`].concat(alarms.flatMap(a=>['BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc2(x.t)}`,`TRIGGER:-${a}`,'END:VALARM'])).concat(['END:VEVENT']).join('\r\n')});
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cockpit//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Cockpit Fristen'].concat(ev,['END:VCALENDAR']).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='geld-cockpit-fristen.ics';a.click();
-  toast(`${D.length} Termine exportiert. Datei öffnen, dann landen sie mit Erinnerung in deinem Kalender.`)}
+const icsP=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`,icsEsc=s=>String(s).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+function fristEv(stamp){return allDates().filter(x=>x.k!=='rech').map(x=>{const e=new Date(x.d);e.setDate(e.getDate()+1);const alarms=x.k==='kuend'?['-P42D','-P7D','-P1D']:x.k==='lu'?['PT9H']:['-P30D'];
+    return['BEGIN:VEVENT',`UID:gc-${icsP(x.d)}-${x.k}-${fnv(x.t)}@geld-cockpit`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${icsP(x.d)}`,`DTEND;VALUE=DATE:${icsP(e)}`,`SUMMARY:${icsEsc(x.t)}`,`DESCRIPTION:${icsEsc(x.s+(x.v&&x.v.tipp?'\n'+x.v.tipp:''))}`].concat(alarms.flatMap(a=>['BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(x.t)}`,`TRIGGER:${a}`,'END:VALARM'])).concat(['END:VEVENT']).join('\r\n')})}
+function aufEv(stamp){return aufAll().filter(a=>!a.done&&a.f).map(a=>{const e=pd(a.f);e.setDate(e.getDate()+1);return['BEGIN:VEVENT',`UID:gc-auf-${a.id}@geld-cockpit`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${icsP(pd(a.f))}`,`DTEND;VALUE=DATE:${icsP(e)}`].concat(+a.w?[`RRULE:FREQ=MONTHLY;INTERVAL=${+a.w}`]:[],[`SUMMARY:${icsEsc(a.n)}`,`DESCRIPTION:${icsEsc((a.t?a.t+'\n':'')+'Erledigt? Im Cockpit abhaken.')}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(a.n)}`,'TRIGGER:PT9H','END:VALARM','END:VEVENT']).join('\r\n')})}
+function icsExport(){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',F=fristEv(st),A=aufEv(st);if(!F.length&&!A.length){toast('Noch keine Termine.');return}
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cockpit//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Cockpit'].concat(F,A,['END:VCALENDAR']).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='cockpit-termine.ics';document.body.appendChild(a);a.click();a.remove();
+  toast(`${A.length} Aufgaben und ${F.length} Fristen exportiert. Datei öffnen und „Alle hinzufügen“ tippen. Dein iPhone meldet sich dann selbst: Aufgaben am Tag um 9 Uhr, Kündigungsfristen 6 Wochen, 1 Woche und 1 Tag vorher.`)}
 /* ---------- Ziele ---------- */
 function renderGoals(){
   const p=pot('proj'),per=+$('proj').dataset.v||+p.da||0;$('proj').value=per;$('proj-v').textContent=fmt(per);
@@ -947,20 +1066,24 @@ const HELP=[
  ['Was bedeutet die rote Linie?','Die Linie zeigt den Kontostand des Topfs in den nächsten zwölf Monaten. Wird sie rot, reicht das Geld in diesem Monat nicht. Dann den Dauerauftrag erhöhen oder rechtzeitig nachlegen.'],
  ['Was heißt „noch frei“?','Dein Einkommen minus alle Daueraufträge minus das, was du diesen Monat vom Girokonto ausgegeben hast, plus das, was du dir aus deinen Töpfen zurückgeholt hast. Feste Abbuchungen, die noch kommen, sind schon abgezogen.'],
  ['Was zählt als Ausgabe?','Alles, was vom Girokonto an andere abgeht, auch große Rechnungen wie Heizöl. Holst du dir Geld aus einem Topf zurück, wird das gegengerechnet. Überweisungen an deine eigenen Konten zählen nicht als Ausgabe.'],
- ['Wie lese ich Kontoauszüge ein?','Im Reiter Konten auf „CSV-Dateien auswählen“ tippen. ING: im Browser das Konto öffnen, ganz unten auf „Exportieren“. C24: auf der Check24-Webseite die Umsätze als CSV exportieren. SPARDA: im Online-Banking beim Kredit die Umsätze als CSV exportieren. Alle Dateien kannst du auf einmal auswählen.'],
+ ['Wie lese ich Kontoauszüge ein?','Unter Geld, Konten auf „CSV-Dateien auswählen“ tippen. ING: im Browser das Konto öffnen, ganz unten auf „Exportieren“. C24: auf der Check24-Webseite die Umsätze als CSV exportieren. SPARDA: im Online-Banking beim Kredit die Umsätze als CSV exportieren. Alle Dateien kannst du auf einmal auswählen.'],
  ['Was passiert mit meinen Daten?','Alles wird auf deinem Gerät mit deinem Passwort verschlüsselt (AES-256) und erst dann bei GitHub gespeichert. Dort liegt nur Zeichensalat. Die CSV-Dateien werden nur auf deinem Gerät gelesen. Gespeichert werden Kontostände, Monatssummen und unlesbare Prüfnummern der Buchungen, keine einzelnen Buchungen. Ohne dein Passwort kommt niemand an die Daten, auch Claude nicht.'],
  ['Was passiert, wenn ich eine Datei zweimal einlese?','Nichts Schlimmes. Das Cockpit erkennt die gleiche Datei und überspringt sie. Überschneiden sich zwei Auszüge, zählt jede Buchung nur einmal. Eine ältere Datei überschreibt nie einen neueren Kontostand.'],
  ['Was zeigt der Bereich Verträge?','Alle Verträge und festen Abgaben mit ihren Kosten im Jahr und im Monat. Die Ampel zeigt, bis wann du kündigen musst: Rot heißt, die Frist endet in den nächsten sechs Wochen. Gelb heißt, in den nächsten drei Monaten. Rote Fristen stehen auch auf der Startseite.'],
- ['Wie bekomme ich die Fristen in meinen Kalender?','Bei Verträge auf „In meinen Kalender übernehmen“ tippen und die Datei öffnen. Jede Kündigungsfrist kommt mit Erinnerung sechs Wochen, eine Woche und einen Tag vorher. Nach neuen Verträgen den Export einfach wiederholen.'],
+ ['Wie bekomme ich die Fristen in meinen Kalender?','Bei Verträge unter Termine oder bei Aufgaben auf „Erinnerungen aufs iPhone“ tippen und die Datei öffnen. Jede Kündigungsfrist kommt mit Erinnerung sechs Wochen, eine Woche und einen Tag vorher. Nach neuen Verträgen den Export einfach wiederholen. In der gleichen Datei sind alle Aufgaben mit Termin, mit Wiederholung und einer Meldung am Tag um 9 Uhr. Tipp: Beim Öffnen einen eigenen Kalender „Cockpit“ wählen. Zum Auffrischen diesen Kalender löschen und die Datei neu öffnen, dann gibt es nichts doppelt.'],
  ['Wie vergleiche ich ein Angebot?','Bei Verträge auf „Ansehen und vergleichen“ tippen. Dort steht, was dein Vertrag abdeckt und was ein neues Angebot mindestens bieten muss. Angebot holen, zum Beispiel über Check24 oder Verivox, Preis eintragen und abhaken, was es bietet. Das Cockpit rechnet aus, was du sparst, und sagt dir, bis wann du kündigen musst. Mit „Angebot merken“ bleibt es gespeichert.'],
  ['Wie komme ich schnell zum Kundenportal eines Anbieters?','Bei Verträge einen Vertrag antippen. Oben steht ein Knopf, zum Beispiel „Mein BGV öffnen“. Er führt direkt zur Anmeldeseite. Fehlt der Knopf, trag den Link unter Bearbeiten bei „Link zum Kundenportal“ ein.'],
- ['Wo finde ich was?','Start: was noch frei ist und was bald fällig wird. Konten: Kontostände und Kontoauszüge einlesen. Töpfe: Daueraufträge und Rücklagen. Rechnungen: alles, was seltener als monatlich kommt. Verträge: Kosten, Fristen, Versicherungen und Termine. Ziele: wofür du sparst. Oben rechts: Suche, Hilfe und Einstellungen.'],
- ['Was zeigt die Startseite?','Oben die Ampel: grün heißt alles im Plan, gelb gibt es Empfehlungen, rot musst du handeln. Darunter vier Kennzahlen und alle Hinweise. Jeder Hinweis führt mit einem Tipp genau dorthin, wo du etwas ändern kannst.'],
+ ['Wo finde ich was?','Unten gibt es fünf Bereiche. Start: was zu tun ist und was bald fällig wird. Geld: oben umschalten zwischen Konten (Kontoauszüge einlesen), Töpfe (Rücklagen), Rechnungen (alles, was seltener als monatlich kommt) und Ziele. Verträge: Kosten, Fristen, Versicherungen und Termine. Zähler: Strom, PV, Wasser und Heizöl. Aufgaben: was im Haus regelmäßig dran ist. Oben rechts: Suche, Hilfe und Einstellungen.'],
+ ['Was zeigt die Startseite?','Oben die Ampel: grün heißt alles im Plan, gelb gibt es Empfehlungen, rot musst du handeln. Direkt darunter „Das ist zu tun“: Fristen, fällige Aufgaben, Rechnungen zum Abhaken und Zähler. Jeder Hinweis führt mit einem Tipp genau dorthin, wo du etwas erledigen kannst. Danach kommen Sparen, vier Kennzahlen, Energie, die nächsten 90 Tage und die Töpfe.'],
+ ['Wie funktionieren Aufgaben?','Im Bereich Aufgaben stehen Dinge, die regelmäßig dran sind, zum Beispiel Filter reinigen oder Dachrinne sauber machen. Jede Aufgabe hat einen Bereich (Innen, Außen, Keller, Garten, Auto, Sonstiges), eine Wiederholung und auf Wunsch einen Termin und eine Notiz. Tipp auf den Kreis, dann ist sie erledigt, und der nächste Termin steht schon drin. Einmalige Aufgaben wandern nach unten zu „Erledigt“. Aufgaben ohne Termin stehen unter „Irgendwann“. Überfällige Aufgaben und alles für diese Woche erscheint auf der Startseite.'],
+ ['Meldet sich das iPhone, wenn eine Aufgabe fällig ist?','Ja, über deinen Kalender. Bei Aufgaben auf „Erinnerungen aufs iPhone“ tippen und die Datei öffnen. Dann meldet sich das iPhone am Fälligkeitstag um 9 Uhr, auch wenn das Cockpit zu ist. Eine eigene Meldung direkt aus dem Cockpit ginge nur über einen fremden Server, und den gibt es hier bewusst nicht. Hakst du eine Aufgabe deutlich früher oder später ab, wandert der Termin im Cockpit mit, im Kalender nicht. Dann die Datei einfach neu übernehmen.'],
+ ['Wie übernehme ich meine Aufgaben aus einer anderen App?','Bildschirmfotos der Liste im Claude-Projekt hochladen und „Bitte als Cockpit-Code für Aufgaben“ schreiben. Den Code kopieren, im Cockpit bei Aufgaben „Code von Claude einfügen“ tippen und einfügen. Gibt es eine Aufgabe schon mit gleichem Namen, wird sie aktualisiert statt doppelt angelegt.'],
+ ['Was bedeutet „Gekommen?“ bei den Rechnungen?','Ist eine große Rechnung da und bezahlt, tipp bei Rechnungen auf „Gekommen?“ und trag den echten Betrag ein. Weicht er vom Plan ab, rechnet das Cockpit ab dann mit dem neuen Betrag, und die Töpfe passen ihre Empfehlung an. Ist eine geplante Rechnung nach ihrem Monat noch nicht abgehakt, erinnert dich die Startseite.'],
  ['Wie berechnet das Cockpit die Empfehlung für einen Topf?','Alle Rechnungen des Topfs im Jahr, plus erwartete Teuerung (Haus 6 %, Auto 5 %, anpassbar unter Bearbeiten), plus 10 % Puffer, geteilt durch 12. Liegt dein Dauerauftrag darunter, bekommst du einen Hinweis. Mit „Auf … ändern“ übernimmst du den Vorschlag, den Dauerauftrag bei der Bank änderst du selbst.'],
  ['Woran erkenne ich steigende Kosten?','Änderst du den Betrag einer Rechnung, merkt sich das Cockpit den alten Wert. Steigt eine Rechnung um mehr als 8 %, erscheint auf der Startseite ein Hinweis.'],
  ['Wie lade ich einen neuen Vertrag hoch?','„Vertrag hinzufügen“ auf der Startseite oder bei Verträge. Entweder selbst eintragen oder den Vertrag in Claude auswerten lassen und den Code einfügen. Das PDF oder Foto hängst du danach am Vertrag unter „Dokument anhängen“ an. Es wird verschlüsselt gespeichert.'],
- ['Wie erstelle ich einen Bericht als PDF?','„Bericht als PDF“ auf der Startseite. Zur Wahl stehen Jahresbericht, Vertragsübersicht, Fristen und Versicherungen. Im Druckfenster „Als PDF sichern“ wählen oder direkt teilen.'],
- ['Wie lese ich meine Zähler ab?','Im Reiter Zähler oder auf der Startseite „Zähler ablesen“ tippen. Foto machen, Stand eintragen, speichern. Danach öffnet sich gleich der nächste Zähler. Das Foto wird verschlüsselt gespeichert und dient als Nachweis.'],
+ ['Wie erstelle ich einen Bericht als PDF?','„Bericht als PDF“ bei Verträge in der Übersicht. Zur Wahl stehen Jahresbericht, Vertragsübersicht, Fristen und Versicherungen. Im Druckfenster „Als PDF sichern“ wählen oder direkt teilen.'],
+ ['Wie lese ich meine Zähler ab?','Im Bereich Zähler oder auf der Startseite „Ablesen“ tippen. Foto machen, Stand eintragen, speichern. Danach öffnet sich gleich der nächste Zähler. Das Foto wird verschlüsselt gespeichert und dient als Nachweis.'],
  ['Erkennt das Cockpit den Zählerstand vom Foto?','Das iPhone kann das selbst: Lange ins Feld für den Zählerstand drücken, „Text scannen“ wählen und die Kamera auf die Ziffern halten. Die Zahl landet direkt im Feld. Das passiert auf dem iPhone, nichts geht an fremde Server. Das Cockpit prüft danach, ob der Wert zum bisherigen Verbrauch passt.'],
  ['Was rechnet das Cockpit mit den Zählerständen?','Verbrauch pro Monat und Jahr, Hochrechnung auf zwölf Monate und die Kosten. Beim Strom vergleicht es mit dem Abschlag und sagt, ob eine Nachzahlung oder ein Guthaben kommt. Beim Heizöl zeigt es, wie lange der Tank noch reicht.'],
  ['Wie bekomme ich eine Erinnerung zum Ablesen?','Im Reiter Zähler auf „Erinnerung in den Kalender“ tippen und die Datei öffnen. Dann meldet sich dein Kalender jeden Monat am letzten Tag um 18 Uhr. Zusätzlich zeigt die Startseite einen Hinweis, wenn das Ablesen dran ist.'],
@@ -972,7 +1095,7 @@ const HELP=[
  ['Was bedeuten ✓, ! und ✗?','✓ ist abgedeckt. ! ist eingeschränkt, zum Beispiel nur bis zu einer Grenze. ✗ heißt: fehlt oder da musst du etwas tun.'],
  ['Wie trage ich einen neuen Vertrag ein?','Bei Verträge unten auf „Vertrag hinzufügen“. Wichtig sind Kosten, das Ende des Vertragsjahres und die Kündigungsfrist. Beides steht in der Police oder auf der Beitragsrechnung. Damit das Geld auch eingeplant ist, trag den Betrag zusätzlich bei Rechnungen oder bei den Abbuchungen vom Girokonto ein.'],
  ['Ich habe mein Passwort vergessen. Was nun?','Ohne Passwort lassen sich die Daten nicht entschlüsseln, das ist der Schutz. Bewahre deshalb regelmäßig eine Sicherung auf (Einstellungen, Als Datei speichern) und schreib dir das Passwort an einen sicheren Ort.'],
- ['Wie richte ich ein zweites Gerät ein?','Seite auf dem Gerät öffnen, Passwort eingeben. Zum Speichern einmal in den Einstellungen den GitHub-Schlüssel eintragen. Face ID richtest du auf jedem Gerät einzeln in den Einstellungen ein.'],
+ ['Wie richte ich ein zweites Gerät ein?','Seite auf dem Gerät öffnen und das Passwort eingeben. Der Zugang zum Speichern kommt verschlüsselt mit deinen Daten mit, abtippen musst du nichts. In den Einstellungen steht danach „Speichern bei GitHub ist eingerichtet“. Face ID richtest du auf jedem Gerät einzeln in den Einstellungen ein.'],
  ['Wie kommt die App auf den Home-Bildschirm?','Die Seite auf dem Handy in Safari oder Chrome öffnen, auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen.'],
  ['Steuer: Was bringt mir mehr Netto?','Prüf deine Steuerklasse: Als Alleinverdiener kann Klasse III jeden Monat mehr Netto bringen statt einer großen Erstattung später. Trag außerdem die Pendlerpauschale ein: seit 2026 38 Cent pro Kilometer der einfachen Strecke.']];
 function renderHelp(){const q=($('help-q').value||'').trim().toLowerCase();const L=HELP.map((h,i)=>({h,i})).filter(x=>!q||(x.h[0]+' '+x.h[1]).toLowerCase().includes(q));$('help').innerHTML=L.map(({h:[f,a],i})=>`<details id="help-${i}"><summary>${esc(f)}</summary><p>${esc(a)}</p></details>`).join('')||'<p class="mut">Keine passende Frage gefunden.</p>'}
@@ -1005,13 +1128,14 @@ function editGoal(i){const g=i==null?{n:'',b:0,wunsch:''}:S.ziele[i];sheet(i==nu
 
 /* ---------- Suche ---------- */
 function openSearch(){
-  $('sheet').innerHTML=`<h3 id="sheet-title" style="font-size:20px">Suchen</h3><input id="q" type="search" placeholder="z. B. Heizöl, HUK, Strom, Zaun, Hilfe" aria-label="Suchbegriff"><div class="list" id="q-res"></div><button class="btn ghost" id="s-x">Schließen</button>`;
+  $('sheet').innerHTML=`<h3 id="sheet-title" style="font-size:20px">Suchen</h3><input id="q" type="search" placeholder="z. B. Heizöl, HUK, Dachrinne, Hilfe" aria-label="Suchbegriff"><div class="list" id="q-res"></div><button class="btn ghost" id="s-x">Schließen</button>`;
   $('sheet-bg').classList.add('on');$('s-x').onclick=closeSheet;const q=$('q');setTimeout(()=>q.focus(),50);
   const run=()=>{const t=q.value.trim().toLowerCase();if(!t){$('q-res').innerHTML='';return}
     const R=[];S.toepfe.forEach(p=>{if(p.n.toLowerCase().includes(t))R.push({l:p.n,s:'Topf',a:()=>{closeSheet();go('toepfe');setTimeout(()=>editPot(p.id),80)}})});
     S.rechnungen.forEach((r,i)=>{if(r.n.toLowerCase().includes(t))R.push({l:r.n,s:`Rechnung, ${MONL[r.m-1]}, ${fmt(r.b)}`,a:()=>{closeSheet();go('rechnungen');setTimeout(()=>editBill(i),80)}})});
     S.giro.forEach((g,i)=>{if(g.n.toLowerCase().includes(t))R.push({l:g.n,s:`Abbuchung, ${fmt(g.b)} im Monat`,a:()=>{closeSheet();go('toepfe');setTimeout(()=>editGiro(i),80)}})});
     ctAll().forEach((v,i)=>{if((v.n+' '+v.a+' '+(KAT[v.k]||[''])[0]).toLowerCase().includes(t))R.push({l:v.n,s:`Vertrag, ${v.a?v.a+', ':''}${v.b?fmt(v.b)+' im Jahr':'Betrag fehlt'}`,a:()=>{closeSheet();go('vertraege');setTimeout(()=>openContract(i),80)}})});
+    aufAll().forEach(a=>{if((a.n+' '+(a.t||'')+' '+(BER[a.b]||[''])[0]).toLowerCase().includes(t))R.push({l:a.n,s:`Aufgabe, ${aufWhen(a)}`,a:()=>{closeSheet();go('aufgaben');setTimeout(()=>aufShow(a.id),80)}})});
     S.ziele.forEach((g,i)=>{if(g.n.toLowerCase().includes(t))R.push({l:g.n,s:'Ziel',a:()=>{closeSheet();go('ziele');setTimeout(()=>editGoal(i),80)}})});
     HELP.forEach(([h,a],i)=>{if((h+' '+a).toLowerCase().includes(t))R.push({l:h,s:'Hilfe',a:()=>{closeSheet();go('hilfe');setTimeout(()=>{const d=$('help-'+i);d.open=true;d.scrollIntoView({block:'center'})},80)}})});
     $('q-res').innerHTML=R.length?R.slice(0,20).map((r,i)=>`<button class="li" data-r="${i}"><span></span><span class="t">${esc(r.l)}<span>${esc(r.s)}</span></span><span>›</span></button>`).join(''):`<p class="li mut">Nichts gefunden.</p>`;
@@ -1140,13 +1264,13 @@ async function ghPut(env,retry){const body={message:'Stand vom '+new Date().toLo
   if((r.status===409||r.status===422)&&!retry){await ghGet().catch(()=>{});return ghPut(env,true)}
   if(!r.ok)throw new Error(r.status===401||r.status===403?'token':'gh '+r.status);const j=await r.json();remoteSha=j.content.sha;return true}
 let saving=Promise.resolve();
-async function commit(msg){
+async function commit(msg,quiet){
   renderAll();if(!KEY)return;
   S.gespeichert=fd(new Date());lsSet('gc-tab',location.hash.slice(1));
   const env=await envelope();lsSet('gc-env',JSON.stringify(env));
-  if(!TOKEN){toast((msg?msg.replace(/\.$/,'')+'. ':'')+'Auf diesem Gerät gespeichert. Richte in den Einstellungen (Zahnrad oben rechts) das Speichern bei GitHub ein, dann haben alle Geräte denselben Stand.');return}
-  toast('Speichere ...');
-  saving=saving.then(()=>ghPut(env)).then(()=>{lsSet('gc-synced',String(env.ts));toast(msg||'Gespeichert');renderSync()}).catch(err=>{toast(String(err.message)==='token'?'Der GitHub-Schlüssel gilt nicht mehr. In den Einstellungen neu eintragen.':'Gespeichert auf diesem Gerät. GitHub war nicht erreichbar.','Nochmal',()=>commit(msg))});
+  if(!TOKEN){if(!quiet)toast((msg?msg.replace(/\.$/,'')+'. ':'')+'Auf diesem Gerät gespeichert. Richte in den Einstellungen (Zahnrad oben rechts) das Speichern bei GitHub ein, dann haben alle Geräte denselben Stand.');return}
+  if(!quiet)toast('Speichere ...');
+  saving=saving.then(()=>ghPut(env)).then(()=>{lsSet('gc-synced',String(env.ts));if(!quiet)toast(msg||'Gespeichert');renderSync()}).catch(err=>{toast(String(err.message)==='token'?'Der GitHub-Schlüssel gilt nicht mehr. In den Einstellungen neu eintragen.':'Gespeichert auf diesem Gerät. GitHub war nicht erreichbar.','Nochmal',()=>commit(msg))});
 }
 async function saveToken(t){TOKEN=t.trim();if(S&&TOKEN)S.tok=TOKEN;if(TOKEN){lsSet('gc-tok',JSON.stringify(await enc({t:TOKEN})))}else lsDel('gc-tok')}
 function renderSync(){const el=$('sync');if(!el)return;const syn=+lsGet('gc-synced')||0;
@@ -1246,11 +1370,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('#fullbk');if(b){
 document.addEventListener('change',e=>{if(e.target.id==='fullrs'&&e.target.files[0]){fullRestore(e.target.files[0]);e.target.value=''}});
 
 /* ---------- Navigation ---------- */
-function renderAll(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=icon(e.dataset.i).replace(/^<span class="ico ">|<\/span>$/g,'')});renderStart();renderPots();renderBills();renderContracts();renderGoals();renderMehr();renderZaehler();renderDonut();renderMon();renderSpar();$('stamp').textContent=S.girokonto.datum?`Kontostände vom ${S.girokonto.datum}`:'Beispielwerte, bis du Auszüge einliest'}
-function go(id,anchor){const ids=['start','konten','toepfe','rechnungen','vertraege','zaehler','ziele','einstellungen','hilfe'];if(!ids.includes(id))id='start';ids.forEach(x=>{$('v-'+x).classList.toggle('on',x===id);$('t-'+x).setAttribute('aria-current',x===id?'page':'false')});if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(anchor){const el=$(anchor);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30)}}
+function renderAll(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=icon(e.dataset.i).replace(/^<span class="ico ">|<\/span>$/g,'')});renderStart();renderPots();renderBills();renderContracts();renderGoals();renderMehr();renderZaehler();renderDonut();renderMon();renderSpar();renderAuf();$('stamp').textContent=S.girokonto.datum?`Kontostände vom ${S.girokonto.datum}`:'Beispielwerte, bis du Auszüge einliest'}
+const GELD=['konten','toepfe','rechnungen','ziele'];let geldSub='konten';
+function go(id,anchor){const ids=['start','konten','toepfe','rechnungen','vertraege','zaehler','ziele','aufgaben','einstellungen','hilfe'];if(id==='geld')id=geldSub;if(!ids.includes(id))id='start';if(GELD.includes(id))geldSub=id;const tab=GELD.includes(id)?'geld':id;
+  ids.forEach(x=>$('v-'+x).classList.toggle('on',x===id));['start','geld','vertraege','zaehler','aufgaben','einstellungen','hilfe'].forEach(x=>$('t-'+x).setAttribute('aria-current',x===tab?'page':'false'));
+  $('geld-seg').hidden=tab!=='geld';$('geld-seg').querySelectorAll('[data-geld]').forEach(b=>b.setAttribute('aria-selected',b.dataset.geld===id?'true':'false'));if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(anchor){const el=$(anchor);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30)}}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,circle[data-act]');if(!b)return;const d=b.dataset;
-  if(d.act){const a=d.act;if(a==='go:newct')ctAdd();else if(a==='go:einlesen')go('konten','einlesen');else if(a==='go:report')openReports();else doAct(a);return}
+  if(d.geld){go(d.geld);return}
+  if(d.auft!==undefined){aufTick(d.auft);return}
+  if(d.aufs!==undefined){aufShow(d.aufs);return}
+  if(d.aufb!==undefined){aufBer=d.aufb;renderAuf();return}
+  if(d.billGot!==undefined){billGot(+d.billGot);return}
+  if(d.act){const a=d.act;if(a==='go:newauf')aufEdit(null);else if(a==='go:newct')ctAdd();else if(a==='go:einlesen')go('konten','einlesen');else if(a==='go:report')openReports();else doAct(a);return}
   if(d.zbar!==undefined){const[k,v,pv,av,u,al]=d.zbar.split('|');const w=b.closest('.zbwrap');w.querySelectorAll('.zb').forEach(x=>x.classList.toggle('sel',x===b));const f=x=>x===''?'–':nf(+x)+' '+u;const pc=(a,c)=>a===''||!+c?'':` (${+a>=+c?'+':''}${Math.round((+a/+c-1)*100)} %)`;w.querySelector('.zbinfo').innerHTML=`<b>${MONL[+k%12]} ${Math.floor(+k/12)}: ${f(v)}</b> · Vorjahr ${f(pv)}${pc(v,pv)} · ${al} ${f(av)}${pc(v,av)}`;return}
   if(d.zphoto!==undefined){const[mi,rd]=d.zphoto.split('|');const r=zAll()[+mi].r.find(x=>x.d===rd);if(r&&r.docs)zShow(r.docs[0],zAll()[+mi],r);return}
   if(d.zread!==undefined){zRead(+d.zread,true);return}
@@ -1269,7 +1401,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a,circle[
   else if(d.take){const p=pot(d.take),old=p.da;p.da=rec(p);commit(`${p.n}: Dauerauftrag auf ${fmt(p.da)} geändert. Denk dran, ihn auch bei der Bank zu ändern.`)}
   else if(d.month!==undefined){selMonth=selMonth===+d.month?0:+d.month;renderBills()}
   else if(d.fpot!==undefined){selPot=d.fpot;renderBills()}});
-$('z-ics').onclick=zIcs;$('z-add').onclick=()=>zEdit(null);$('add-giro').onclick=()=>editGiro(null);$('add-ct').onclick=()=>ctAdd();$('help-q').oninput=renderHelp;$('ics').onclick=icsExport;$('tl-more').onclick=()=>{tlAll=!tlAll;renderTimeline()};$('ct-sort').onchange=e=>{ctSort=e.target.value;renderContracts()};$('add-bill').onclick=()=>editBill(null);$('add-goal').onclick=()=>editGoal(null);
+$('z-ics').onclick=zIcs;$('auf-add').onclick=()=>aufEdit(null);$('auf-vor').onclick=aufVor;$('auf-ics').onclick=aufIcs;$('auf-code').onclick=()=>codeSheet();$('z-add').onclick=()=>zEdit(null);$('add-giro').onclick=()=>editGiro(null);$('add-ct').onclick=()=>ctAdd();$('help-q').oninput=renderHelp;$('ics').onclick=icsExport;$('tl-more').onclick=()=>{tlAll=!tlAll;renderTimeline()};$('ct-sort').onchange=e=>{ctSort=e.target.value;renderContracts()};$('add-bill').onclick=()=>editBill(null);$('add-goal').onclick=()=>editGoal(null);
 $('proj').oninput=e=>{$('proj').dataset.v=e.target.value;renderGoals()};
 $('proj-ok').onclick=()=>{pot('proj').da=+$('proj').dataset.v;delete $('proj').dataset.v;commit('Betrag für Haus-Projekte gespeichert. Denk an den Dauerauftrag bei der Bank.')};
 $('proj-reset').onclick=()=>{delete $('proj').dataset.v;renderGoals()};
