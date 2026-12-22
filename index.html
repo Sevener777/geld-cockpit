@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffcf4a" id="tc">
 <title>Unser Zuhause</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ipshWhsTEgiYw1iSjJljyoQIe0RDcXJEL3vuZ3EKiqQ=' 'sha256-BrmYmoBSCMk5jNKZdiDAkFhrjvdSccg0o6SgYgg4gaI=' 'sha256-sjftp9Vvv5pKFu7ZpUjmHSPUYZmKYfaNMSaVSMufPF8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ipshWhsTEgiYw1iSjJljyoQIe0RDcXJEL3vuZ3EKiqQ=' 'sha256-A8QLwXF5116H3zNEMhjwo0H61LSkhH0xV0Hqcc9vsTY=' 'sha256-lhecnzjVH6/2fKChOXgwW2gFeZw5EH8Ccj+p3Tcp60Q='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <style>
@@ -329,9 +329,17 @@ input[type=date],input[type=time],input[type=month]{-webkit-appearance:none;appe
 
 .alg{margin:0;border-radius:14px;padding:10px 12px;background:var(--soft);font-weight:600}.alg.nein{border:2px solid var(--red)}.mz small.algk{display:block;color:var(--red);font-weight:700}
 body.decke>*{visibility:hidden!important}
+.ar.sel{width:100%;text-align:left;font:inherit;color:inherit;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer}
+.ar.sel .ck,.ar.sel .ab{pointer-events:none}
+.ar.sel .ck i{border-radius:9px}
+.ar.sel[aria-checked=true]{background:var(--soft)}
+.selb{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;max-width:720px;margin:0 auto;background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 6px 24px rgba(30,36,70,.18);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.selb small{display:block;font-weight:400;color:var(--mut)}
+.waehlt #v-aufgaben{padding-bottom:150px}
+@media(min-width:601px){.selb{bottom:18px}}
 </style>
 <script>(function(){try{var t=localStorage.getItem("gc-theme")||"light";if(t!=="auto")document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()</script>
-<meta http-equiv="Cache-Control" content="no-cache"><script>(function(){var B='1797970000';try{var q=new URLSearchParams(location.search);fetch('./index.html?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var B='(\d+)'/);if(m&&m[1]!==B&&q.get('v')!==m[1]){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})()</script></head>
+<meta http-equiv="Cache-Control" content="no-cache"><script>(function(){var B='1797974000';try{var q=new URLSearchParams(location.search);fetch('./index.html?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var B='(\d+)'/);if(m&&m[1]!==B&&q.get('v')!==m[1]){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})()</script></head>
 <body class="locked">
 <div id="lock"><div id="lock-box"><p class="mut">Lade ...</p></div></div>
 <div id="top"><div class="wrap"><header><div class="ti"><button class="icon" id="back" aria-label="Zurück zur Übersicht" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="ttl">Heute</h1><span id="stamp"></span></div></div>
@@ -446,9 +454,9 @@ body.decke>*{visibility:hidden!important}
 
 <section id="v-aufgaben">
 <p class="mut">Wer macht was? Abhaken, dann kommt der nächste Termin von selbst.</p>
-<div class="row2" style="margin-top:14px"><button class="btn pri" id="auf-add">+ Aufgabe</button><button class="btn ghost" id="auf-vor">Vorschläge</button></div>
+<div class="row2" style="margin-top:14px"><button class="btn pri" id="auf-add">+ Aufgabe</button><button class="btn ghost" id="auf-vor">Vorschläge</button><button class="btn ghost" id="auf-mehr" data-x="selAn">Mehrere verteilen</button></div>
 <div class="filters" id="auf-filters"></div>
-<div id="auf-list"></div>
+<div id="auf-list"></div><div id="auf-sel"></div>
 <div class="row2" style="margin-top:14px"><button class="btn ghost" id="auf-ics">Erinnerungen aufs iPhone</button><button class="btn ghost" id="auf-code">Code von Claude einfügen</button></div>
 <p class="note">Tipp auf den Kreis, um eine Aufgabe abzuhaken. Tipp auf den Text für Notiz, Verlauf und Bearbeiten.</p>
 </section>
@@ -496,8 +504,6 @@ body.decke>*{visibility:hidden!important}
 <div class="pan" style="display:grid;gap:10px"><p class="small mut">Setzt den Monat und die Doppelt-Prüfung zurück, damit du Dateien neu einlesen kannst. Kontostände und deine Planung bleiben.</p><div class="row2"><button class="btn ghost" id="reset-imp">Eingelesenes zurücksetzen</button></div></div>
 <h2>Aussehen</h2>
 <div class="pan" style="display:grid;gap:10px"><div class="wahl" id="thm"><button data-th="light">Hell</button><button data-th="dark">Dunkel</button><button data-th="auto">Wie das Gerät</button></div></div>
-<h2>iCloud-Kalender</h2>
-<div class="pan" style="display:grid;gap:10px" id="kalk"></div>
 <h2>Automatisch sperren</h2>
 <div class="pan" style="display:grid;gap:10px"><div class="wahl" id="idl"><button data-il="15">Nach 15 Minuten</button><button data-il="60">Nach 1 Stunde</button><button data-il="480">Nach 8 Stunden</button></div><p class="small mut">Gilt nur auf diesem Gerät. Länger ist praktisch für ein Tablet in der Küche. Wer das entsperrte Gerät in die Hand nimmt, sieht aber auch das Haushaltsbuch.</p></div>
 <h2>App auf dem Handy</h2>
@@ -867,7 +873,7 @@ function aufVor(){const have=new Set(aufAll().map(a=>a.n.toLowerCase()));
   $('sheet-bg').classList.add('on');$('s-x').onclick=closeSheet;
   $('sheet').querySelectorAll('[data-vor]').forEach(b=>b.onclick=()=>{const x=AUF_VOR[+b.dataset.vor];let f='';if(x[4]){const T=today0();let d=new Date(T.getFullYear(),x[4][0],x[4][1]);if(d<=T)d=new Date(T.getFullYear()+1,x[4][0],x[4][1]);f=iso(d)}else if(x[2]&&x[2]<12)f=iso(new Date(today0().getTime()+7*864e5));aufEdit(null,Object.assign({n:x[0],b:x[1],t:x[3],f:f||(/^d/.test(x[2])?iso(today0()):'')},/^d/.test(x[2])?{w:0,wd:+x[2].slice(1)}:{w:x[2]}))})}
 const aufRow=a=>{const B=BER[a.b]||BER.sonst,st=aufState(a);return`<div class="ar${a.done?' done':''}"><button class="ck${a.done?' on':''}" data-auft="${a.id}" aria-label="${a.done?'Wieder öffnen':'Abhaken'}: ${esc(a.n)}"><i>✓</i></button><button class="ab" data-aufs="${a.id}"><b>${esc(a.n)}</b>${a.t?`<span class="nt">${esc(a.t)}</span>`:''}<span class="am">${st==='irg'?'':`<span class="chip ${AGRP[st][1]}">${esc(aufWhen(a))}</span>`}${aufWdh(a)?`<span>↻ ${wTxt(wKey(a))}</span>`:''}${avs(a.p,'xs')}${aufBer?'':`<span class="bt" style="--c:${B[1]}">${B[0]}</span>`}</span></button></div>`};
-function renderAuf(){const row=aufRow;if(!$('auf-list'))return;const L=aufAll().slice(),lu=luTask();if(lu)L.push(lu);
+function renderAuf(){const row=aufSel?selRow:aufRow;if(!$('auf-list'))return;if(aufSel)[...aufSel].forEach(id=>{if(!aufAll().some(a=>a.id===id&&!a.done))aufSel.delete(id)});const L=aufAll().filter(a=>!aufSel||!a.done),lu=aufSel?null:luTask();if(lu)L.push(lu);selBar(selSicht());
   const cnt={};L.forEach(a=>{if(!a.done)cnt[a.b]=(cnt[a.b]||0)+1});if(aufBer&&!L.some(a=>a.b===aufBer))aufBer='';
   $('auf-filters').innerHTML=L.length?[['','Alle']].concat(Object.keys(BER).filter(k=>L.some(a=>a.b===k)).map(k=>[k,BER[k][0]])).map(([k,n])=>`<button class="fchip" aria-pressed="${aufBer===k}" data-aufb="${k}">${esc(n)}${k?` · ${cnt[k]||0}`:''}</button>`).join('')+(fam().length?`<div style="display:flex;flex-wrap:wrap;gap:6px;width:100%">${[{id:'',n:'Für jeden'}].concat(fam()).map(p=>`<button class="fchip" aria-pressed="${aufP===p.id}" data-x="aufPer:${p.id}">${p.id?av(p,'xs')+' ':''}${esc(p.n)}</button>`).join('')}</div>`:''):'';
   const G={};L.filter(a=>(!aufBer||a.b===aufBer)&&(!aufP||(a.p||[]).includes(aufP))).forEach(a=>{const s=aufState(a);(G[s]=G[s]||[]).push(a)});
@@ -1196,8 +1202,7 @@ const HELP=[
  ['Was zeigt „Heute“?','Oben die nächsten sieben Tage, Tippen zeigt den Tag. Die farbigen Punkte zeigen, wer etwas vorhat. Morgens bis 11 Uhr und abends ab 17 Uhr steht zuerst die Runde der Kinder, dazu ein Knopf zu den passenden Leitkarten. Darunter Essen, Aufgaben, Zettel und der Stand vom Haushaltsbuch.'],
  ['Was zeigt der Überblick im Haushaltsbuch?','Oben die Ampel: grün heißt alles im Plan, gelb gibt es Empfehlungen, rot musst du handeln. Direkt darunter „Das ist zu tun“: Fristen, Rechnungen zum Abhaken und Zähler. Jeder Hinweis führt mit einem Tipp genau dorthin, wo du etwas erledigen kannst. Danach kommen Sparen, vier Kennzahlen, Energie, die nächsten 90 Tage und die Töpfe.'],
  ['Können mehrere Handys die App gleichzeitig benutzen?','Ja. Auf dem zweiten Handy den gleichen Link öffnen und das gleiche Passwort eingeben. Änderungen kommen nach etwa einer Minute auf dem anderen Gerät an, sofort beim Öffnen. Ändert ihr zur gleichen Zeit Verschiedenes, wird beides zusammengeführt. Nur wenn ihr genau denselben Eintrag ändert, gilt die spätere Änderung. Wichtig: Wer das Passwort hat, sieht alles, auch das Haushaltsbuch.'],
- ['iCloud-Kalender verbinden','Schritt 1: Auf dem iPhone die Kalender-App öffnen, unten auf „Kalender“, beim gewünschten Kalender auf das i tippen, „Öffentlicher Kalender“ einschalten und den Link kopieren. Wer den Link kennt, kann diesen Kalender lesen, also nicht weitergeben. Nimm dafür keinen Kalender mit Arztterminen oder anderem, das niemand sehen soll. Schritt 2: Hier in den Einstellungen unter „iCloud-Kalender“ auf „Schlüssel anlegen“ tippen. Schritt 3: Auf github.com im privaten Projekt familyorganizer unter Settings, Secrets and variables, Actions ein „New repository secret“ mit dem Namen KALENDER_LINKS anlegen. In das Feld kommt je Kalender eine Zeile: Name, dann ein Leerzeichen, dann der Link. Danach holt GitHub die Termine jede Stunde, verschlüsselt sie und legt sie ab. Lesen kann sie nur die App.'],
- ['Kommen Termine aus der App in den iPhone-Kalender?','Ja, mit einem Tipp: Termin öffnen, „In den Handy-Kalender“, Datei öffnen, „Hinzufügen“. Automatisch geht nur der andere Weg, von iCloud hierher. Ist iCloud verbunden, trag neue Termine am besten gleich in der Kalender-App vom iPhone ein. Dann stehen sie überall und nichts ist doppelt.'],
+ ['Kommen Termine aus der App in den iPhone-Kalender?','Ja, einzeln mit einem Tipp: Termin öffnen, „In den Handy-Kalender“, Datei öffnen, „Hinzufügen“.'],
  ['Wie kommen Müllabfuhr und Schulferien in den Kalender?','Viele Gemeinden und Schulen bieten eine Kalenderdatei (.ics) an. Datei laden, bei Termine auf „Kalender einlesen“ tippen und auswählen. Im nächsten Jahr die neue Datei in denselben Kalender einlesen, dann ersetzt sie die alten Termine.'],
  ['Wie plane ich das Essen?','Bei Essen auf „Woche vorschlagen“ tippen. Leere Felder füllen sich mit Gerichten, die es länger nicht gab. Passt etwas nicht, tipp darauf und such ein anderes aus. Mit „Zutaten einkaufen“ landen alle Zutaten zusammengezählt auf der Einkaufsliste. Was noch da ist, tippst du vorher weg. Eigene Gerichte legst du unter „Unsere Gerichte“ an.'],
  ['Achtet die App auf Allergien?','Ja, wenn du sie unter „Unsere Familie“ bei der Person einträgst, mit Komma getrennt. Passende Gerichte bekommen dann ein ⚠️ mit dem Namen, und „Woche vorschlagen“ lässt sie weg. Die App prüft nur Name und Zutaten des Gerichts. Spuren und versteckte Zutaten kennt sie nicht, schau also immer auf die Packung. Pollen zählen nicht als Zutat.'],
@@ -1206,6 +1211,7 @@ const HELP=[
  ['Wie funktionieren die Sterne?','Jedes Kind hat eine Morgenrunde und eine Abendrunde mit Bildern. Erledigtes antippen, dafür gibt es Sterne. Am nächsten Tag ist alles wieder frisch. Sterne werden nie weggenommen, wenn etwas nicht klappt. Unter „Belohnungen“ legt ihr fest, wofür man sie einlöst.'],
  ['Wie nutze ich die Leitkarten?','80 Karten für schwierige Momente mit Kindern. Ganz oben steht ein Satz, den du sofort sagen kannst, darunter drei Schritte, der passende Tipp je Alter und was dahintersteckt. Suchen, nach Bereich filtern oder eine Karte ziehen. Mit „Merken“ sammelst du die besten. Die Karten ersetzen keine Beratung. Bei ernsten Themen stehen unten auf der Karte Anlaufstellen mit Nummer.'],
  ['Kann ich Elternbriefe oder Stundenpläne abfotografieren?','Ja. Im Claude-Projekt hochladen und „Bitte als Cockpit-Code“ schreiben. Den Code bei Aufgaben unter „Code von Claude einfügen“ einsetzen. Das geht für Termine, Aufgaben, Gerichte, Einkauf, Verträge und Zählerstände.'],
+ ['Wie verteile ich mehrere Aufgaben auf einmal?','Bei Aufgaben auf „Mehrere verteilen“ tippen, die Aufgaben anhaken und dann auf „Verteilen“. Dort wählst du eine oder mehrere Personen. „Alle machen alles“ trägt jede Person bei jeder Aufgabe ein, „Reihum“ gibt jeder Aufgabe abwechselnd eine Person. Mit den Knöpfen oben kannst du vorher nach Bereich oder Person filtern. Vertan? Gleich danach unten auf „Rückgängig“ tippen.'],
  ['Wie funktionieren Aufgaben?','Im Bereich Aufgaben stehen Dinge, die regelmäßig dran sind, zum Beispiel Filter reinigen oder Dachrinne sauber machen. Jede Aufgabe hat einen Bereich, eine Wiederholung von täglich bis alle zwei Jahre und auf Wunsch eine Person, einen Termin und eine Notiz. Tipp auf den Kreis, dann ist sie erledigt, und der nächste Termin steht schon drin. Einmalige Aufgaben wandern nach unten zu „Erledigt“. Aufgaben ohne Termin stehen unter „Irgendwann“. Alles, was fällig ist, erscheint auf „Heute“.'],
  ['Meldet sich das iPhone, wenn eine Aufgabe fällig ist?','Ja, über deinen Kalender. Bei Aufgaben auf „Erinnerungen aufs iPhone“ tippen und die Datei öffnen. Dann meldet sich das iPhone am Fälligkeitstag um 9 Uhr, auch wenn das Cockpit zu ist. Eine eigene Meldung direkt aus dem Cockpit ginge nur über einen fremden Server, und den gibt es hier bewusst nicht. Hakst du eine Aufgabe deutlich früher oder später ab, wandert der Termin im Cockpit mit, im Kalender nicht. Dann die Datei einfach neu übernehmen.'],
  ['Wie übernehme ich meine Aufgaben aus einer anderen App?','Bildschirmfotos der Liste im Claude-Projekt hochladen und „Bitte als Cockpit-Code für Aufgaben“ schreiben. Den Code kopieren, im Cockpit bei Aufgaben „Code von Claude einfügen“ tippen und einfügen. Gibt es eine Aufgabe schon mit gleichem Namen, wird sie aktualisiert statt doppelt angelegt.'],
@@ -1645,7 +1651,7 @@ function form(title,F,onSave,onDel,okl){const V={};F.forEach(f=>{if(f.k)V[f.k]=A
   const sh=$('sheet'),mark=()=>sh.querySelectorAll('[data-w]').forEach(w=>w.querySelectorAll('button').forEach(b=>{const c=V[w.dataset.w];b.setAttribute('aria-pressed',w.dataset.m?c.includes(b.dataset.v):String(c)===b.dataset.v)}));
   const show=()=>F.forEach(f=>{if(f.wenn){const e=sh.querySelector(`[data-f="${f.k}"]`);if(e)e.hidden=!f.wenn(V)}});
   sh.querySelectorAll('[data-w] button').forEach(b=>b.onclick=()=>{const w=b.parentNode.dataset,v=b.dataset.v;if(w.m)V[w.w]=V[w.w].includes(v)?V[w.w].filter(x=>x!==v):V[w.w].concat(v);else V[w.w]=v;mark();show()});mark();show();
-  $('s-ok').onclick=()=>{sh.querySelectorAll('[data-k]').forEach(i=>V[i.dataset.k]=i.value.trim());const err=onSave(V);if(typeof err==='string'){$('fm-msg').hidden=false;$('fm-msg').textContent=err;return}closeSheet();commit()};
+  $('s-ok').onclick=()=>{sh.querySelectorAll('[data-k]').forEach(i=>V[i.dataset.k]=i.value.trim());const err=onSave(V);if(typeof err==='string'){$('fm-msg').hidden=false;$('fm-msg').textContent=err;return}closeSheet();if(err===true)return;commit()};
   if(onDel)$('s-del').onclick=()=>{onDel();closeSheet();commit('Gelöscht')}}
 const perOpts=()=>fam().map(p=>[p.id,av(p,'xs')+esc(p.n)]);
 const X={};
@@ -1732,7 +1738,7 @@ function icsLesen(txt){const Z=txt.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),out=
     if(e.r?(!e.r.u||e.r.u>=alt):(e.de||e.d)>=alt)R.push(e)});
   const m={};R.forEach(e=>m[e.id]=e);return Object.values(m)}
 function kalEin(k,L){const alt={};evs().forEach(e=>{if(e.src===k.id)alt[e.id]=e});S.termine=evs().filter(e=>e.src!==k.id).concat(L.map(e=>Object.assign(e,{id:k.id+e.id,src:k.id},(k.p||[]).length?{p:k.p}:{})));k.am=fd(new Date())}
-X.icsIn=()=>{auf(kopf('Kalender einlesen')+`<p class="small">Für eine Kalenderdatei (.ics), zum Beispiel Müllabfuhr der Gemeinde, Schulferien, Sportverein oder einen Export aus deinem Kalender. Liest du später eine neuere Datei in denselben Kalender ein, werden die alten Termine ersetzt.</p><label class="drop" for="ic-f"><b>Kalenderdatei auswählen</b><input id="ic-f" type="file" accept=".ics,text/calendar"></label><p class="small" id="ic-m"></p>${S.kalk?'':'<p class="small mut">Soll dein iCloud-Kalender von selbst hier erscheinen? Die Anleitung steht in der Hilfe unter „iCloud-Kalender verbinden“.</p>'}`);
+X.icsIn=()=>{auf(kopf('Kalender einlesen')+`<p class="small">Für eine Kalenderdatei (.ics), zum Beispiel Müllabfuhr der Gemeinde, Schulferien, Sportverein oder einen Export aus deinem Kalender. Liest du später eine neuere Datei in denselben Kalender ein, werden die alten Termine ersetzt.</p><label class="drop" for="ic-f"><b>Kalenderdatei auswählen</b><input id="ic-f" type="file" accept=".ics,text/calendar"></label><p class="small" id="ic-m"></p>`);
   $('ic-f').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let L;try{L=icsLesen(await f.text())}catch(e){L=[]}if(!L.length){$('ic-m').textContent='In dieser Datei stehen keine kommenden Termine.';return}
     const K=(S.kal||[]).filter(k=>!k.auto);form(`${L.length} Termine gefunden`,[{type:'info',v:L.slice(0,3).map(e=>`${fd(pd(e.d))}: ${e.n}`).join(', ')+(L.length>3?' und weitere':'')},{k:'in',l:'Wohin?',type:'wahl',v:'',opts:[['','Neuer Kalender']].concat(K.map(k=>[k.id,'„'+esc(k.n)+'“ ersetzen']))},{k:'n',l:'Name',v:f.name.replace(/\.ics$/i,'').slice(0,30),wenn:v=>!v.in},{k:'f',l:'Farbe',type:'wahl',v:FARB[(S.kal||[]).length%8],opts:FARB.map((c,i)=>[c,'','fa',c,'Farbe '+(i+1)]),wenn:v=>!v.in}],
     v=>{let k=K.find(x=>x.id===v.in);if(!k){k={id:rid(),n:v.n||'Kalender',f:v.f};S.kal=(S.kal||[]).concat(k)}kalEin(k,L)},null,'Übernehmen')}};
@@ -1942,14 +1948,7 @@ X.go=v=>go(v);
 function renderFamilie(){if(!S)return;renderHeute();renderTermine();renderEssen();renderEinkauf();renderKinder();renderKarten();renderListen();renderPinn();renderWichtig();renderFam();renderAlles();renderKalk()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!S)return;const[f,a]=b.dataset.x.split(/:(.*)/s);if(X[f])X[f](a||'')});
 
-/* ================= iCloud-Kalender (verschlüsselt über GitHub geholt) ================= */
-function renderKalk(){const el=$('kalk');if(!el)return;const k=S.kalk;
-  el.innerHTML=k?`<span class="chip ${k.am?'ok':'warn'}">${k.am?'Verbunden, Stand '+esc(k.am):'Schlüssel liegt bereit, wartet auf den ersten Abruf'}</span><p class="small mut">Neue Termine aus iCloud kommen etwa einmal in der Stunde. Geändert werden sie weiter in der Kalender-App vom iPhone.</p><div class="row2"><button class="btn ghost" data-x="kalJetzt">Jetzt nachsehen</button><button class="btn ghost" data-x="kalAus">Trennen</button></div>`:`<b>iCloud-Kalender anzeigen</b><p class="small mut">Deine Termine aus der Kalender-App vom iPhone erscheinen dann von selbst hier. ${PRIV()?'Die Anleitung steht in der Hilfe unter „iCloud-Kalender verbinden“.':'Das geht erst, wenn eure Daten im privaten Projekt liegen.'}</p>${PRIV()?'<div class="row2"><button class="btn pri" data-x="kalAn">Schlüssel anlegen</button></div>':''}`}
-X.kalAn=async()=>{if(!TOKEN){toast('Zuerst muss das Speichern bei GitHub eingerichtet sein.');return}toast('Lege den Schlüssel an ...');
-  try{const kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']),pub=await crypto.subtle.exportKey('jwk',kp.publicKey);
-    const g=await ghPath('GET','data/kalender-schluessel.json'),sha=g.ok?(await g.json()).sha:undefined;const r=await ghPath('PUT','data/kalender-schluessel.json',{message:'Kalender: öffentlicher Schlüssel',content:b64(te.encode(JSON.stringify(pub))),branch:GH.branch,sha});if(!r.ok)throw 0;
-    S.kalk={pr:await crypto.subtle.exportKey('jwk',kp.privateKey)};commit('Schlüssel liegt bereit. Weiter mit Schritt 3 in der Hilfe.')}catch(e){toast('Das hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.')}};
-X.kalAus=()=>{const w=(S.kal||[]).filter(k=>k.auto).map(k=>k.id);S.kal=(S.kal||[]).filter(k=>!k.auto);S.termine=evs().filter(e=>!w.includes(e.src));delete S.kalk;commit('iCloud-Kalender getrennt. Lösch auch den Link in den GitHub-Einstellungen.')};
+/* Abruf eines fremden Kalenders: ruht, S.kalk wird nirgends mehr gesetzt */
 async function kalPull(laut){if(!S||!S.kalk||!KEY||!TOKEN)return;try{const r=await ghPath('GET','data/kalender.enc',null,true);if(!r.ok){if(laut)toast('Es liegt noch kein Kalender bereit. Der erste Abruf kann eine Stunde dauern.');return}
     const o=JSON.parse(await r.text());if(o.h===S.kalk.h){if(laut)toast('Der Kalender ist aktuell.');return}
     const pk=await crypto.subtle.importKey('jwk',S.kalk.pr,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']),ak=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},pk,unb64(o.k)),'AES-GCM',false,['decrypt']);
@@ -1958,6 +1957,24 @@ async function kalPull(laut){if(!S||!S.kalk||!KEY||!TOKEN)return;try{const r=awa
     S.kal.filter(k=>k.auto&&!da.includes(k.id)).forEach(k=>{S.termine=evs().filter(e=>e.src!==k.id)});S.kal=S.kal.filter(k=>!k.auto||da.includes(k.id));S.kalk.h=o.h;S.kalk.am=fd(new Date());commit('',true);if(laut)toast('Kalender aktualisiert.')}
   catch(e){if(laut)toast('Der Kalender ließ sich nicht lesen. Trenn die Verbindung und richte sie neu ein.')}}
 X.kalJetzt=()=>kalPull(true);
+/* ================= Mehrere Aufgaben auf einmal verteilen ================= */
+let aufSel=null;
+const selRow=a=>{const an=aufSel.has(a.id);return`<button class="ar sel" role="checkbox" aria-checked="${an}" data-x="selTog:${esc(a.id)}"><span class="ck${an?' on':''}"><i>✓</i></span><span class="ab"><b>${esc(a.n)}</b><span class="am">${a.f?`<span class="chip ${AGRP[aufState(a)][1]}">${esc(aufWhen(a))}</span>`:''}${avs(a.p,'xs')||'<span>noch niemand</span>'}</span></span></button>`};
+function selBar(sicht){const el=$('auf-sel');document.body.classList.toggle('waehlt',!!aufSel);$('auf-mehr').hidden=!!aufSel||!aufAll().some(a=>!a.done);if(!aufSel){el.innerHTML='';return}
+  const n=aufSel.size,weg=[...aufSel].filter(id=>!sicht.includes(id)).length,alle=sicht.length>0&&sicht.every(id=>aufSel.has(id));
+  el.innerHTML=`<div class="selb"><b aria-live="polite">${n} ausgewählt${weg?`<small>davon ${weg} gerade ausgeblendet</small>`:''}</b><div class="row2"><button class="btn ghost" data-x="selAlle">${alle?'Keine':'Alle'}</button><button class="btn ghost" data-x="selAus">Abbrechen</button><button class="btn pri" data-x="selWer" ${n?'':'disabled'}>Verteilen</button></div></div>`}
+const selSicht=()=>aufAll().filter(a=>!a.done&&(!aufBer||a.b===aufBer)&&(!aufP||(a.p||[]).includes(aufP))).map(a=>a.id);
+X.selAn=()=>{if(!fam().length){toast('Trag zuerst unter „Familie“ ein, wer hier wohnt.','Zur Familie',()=>go('familie'));return}aufSel=new Set();renderAuf()};
+X.selAus=()=>{aufSel=null;renderAuf()};
+X.selTog=id=>{if(!aufSel)return;aufSel.has(id)?aufSel.delete(id):aufSel.add(id);renderAuf()};
+X.selAlle=()=>{const L=selSicht(),alle=L.every(id=>aufSel.has(id));L.forEach(id=>alle?aufSel.delete(id):aufSel.add(id));renderAuf()};
+X.selWer=()=>{const n=aufSel.size;if(!n)return;
+  form(n===1?'1 Aufgabe verteilen':n+' Aufgaben verteilen',[{k:'p',l:'An wen?',type:'mehr',v:[],opts:perOpts()},{k:'w',l:'Wie?',type:'wahl',v:'alle',opts:[['alle','Alle machen alles'],['reihum','Reihum, jede Aufgabe eine Person'],['dazu','Zusätzlich zu den bisherigen'],['leer','Zuordnung entfernen']]}],
+  v=>{const P=fam().map(p=>p.id).filter(id=>v.p.includes(id));if(v.w!=='leer'&&!P.length)return'Wähl mindestens eine Person.';
+    const L=aufAll().filter(a=>aufSel.has(a.id)).sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:(a.f||'9')>(b.f||'9')?1:a.n.localeCompare(b.n,'de')),alt=[];
+    L.forEach((a,i)=>{const neu=v.w==='leer'?[]:v.w==='reihum'?[P[i%P.length]]:v.w==='dazu'?(a.p||[]).concat(P.filter(x=>!(a.p||[]).includes(x))):P.slice();alt.push([a.id,(a.p||[]).slice(),J(neu)]);a.p=neu});
+    aufSel=null;commit('',true);toast(L.length===1?'1 Aufgabe geändert.':L.length+' Aufgaben geändert.','Rückgängig',()=>{alt.forEach(([id,p,neu])=>{const a=aufAll().find(x=>x.id===id);if(a&&J(a.p||[])===neu)a.p=p});commit('',true);toast('Rückgängig gemacht.')});return true},null,'Übernehmen')};
+function renderKalk(){}
 /* Namen aus dem Code von Claude den Personen zuordnen */
 function perVon(L){return(Array.isArray(L)?L:L?[L]:[]).map(n=>(fam().find(p=>p.n.toLowerCase()===String(n).trim().toLowerCase())||{}).id).filter(Boolean)}
 function famImport(o){const m=[];let n=0,ziel='start';const D=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||''),Z=x=>/^\d{2}:\d{2}$/.test(x||'');
